@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIX Pub — Bar gaming, poker & beer pong à Nancy</title>
+<meta name="description" content="Le bar gaming & festif de Nancy. Ligue de poker (classements live), beer pong, bornes d'arcade, karaoké et cocktails maison. Happy hour tous les jours 17h30–20h30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0B0B10;--panel:#14141C;--panel-2:#1B1B26;--line:#2A2A38;
+  --red:#FF2E4D;--magenta:#C04CFF;--cyan:#27E6FF;--gold:#FFC93C;--green:#7BE07B;
+  --cream:#F2EFE6;--muted:#9B98A8;--px:'Press Start 2P',monospace;--body:'Space Grotesk',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:#fff}
+
+/* BOOT */
+#boot{position:fixed;inset:0;background:#050507;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;cursor:pointer;transition:opacity .6s,visibility .6s}
+#boot.off{opacity:0;visibility:hidden}
+#boot .coin{width:clamp(90px,20vw,120px);height:auto;animation:coinflip 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 20px rgba(255,201,60,.38));will-change:transform}
+@keyframes coinflip{0%,100%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(180deg) translateY(-12px)}}
+#boot h1{font-family:var(--px);font-size:clamp(1.4rem,5vw,2.6rem);letter-spacing:.08em;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(192,76,255,.45))}
+#boot .insert{font-family:var(--px);font-size:clamp(.6rem,2vw,.85rem);color:var(--gold);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+#boot .start{font-family:var(--px);font-size:clamp(.65rem,2vw,.9rem);color:var(--night);background:var(--red);border:none;padding:1rem 1.8rem;cursor:pointer;box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--red),0 0 30px rgba(255,46,77,.5);transition:transform .15s}
+#boot .start:hover{transform:scale(1.05)}
+#boot .hint{font-size:.8rem;color:var(--muted)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:.85rem 1.4rem;display:flex;align-items:center;gap:1.4rem}
+.logo{font-family:var(--px);font-size:.85rem;letter-spacing:.05em}.logo span{color:var(--red)}
+.lvl{font-family:var(--px);font-size:.5rem;color:var(--gold);border:1px solid var(--gold);padding:.3rem .5rem;border-radius:4px}
+.nav-links{display:flex;gap:1.4rem;margin-left:auto;font-size:.92rem;color:var(--muted)}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{font-size:.85rem;font-weight:700;color:var(--night);background:var(--red);padding:.5rem 1rem;border-radius:6px;box-shadow:0 0 16px rgba(255,46,77,.35)}
+#xp{position:absolute;bottom:-3px;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--red));box-shadow:0 0 10px rgba(39,230,255,.6)}
+@media(max-width:920px){.nav-links{display:none}}
+
+/* COMMON */
+section{padding:6rem 1.4rem}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-family:var(--px);font-size:.6rem;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:"";width:26px;height:8px;background:linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 10px,var(--cyan) 10px 18px,transparent 18px 20px,var(--cyan) 20px 26px)}
+.eyebrow.gold{color:var(--gold)}
+.eyebrow.gold::before{background:linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 10px,var(--gold) 10px 18px,transparent 18px 20px,var(--gold) 20px 26px)}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin-bottom:1rem}
+.lead{color:var(--muted);font-size:1.08rem;max-width:58ch}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-block;font-weight:700;padding:1rem 1.7rem;border-radius:8px;transition:transform .15s,box-shadow .15s;font-size:1rem}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 24px rgba(255,46,77,.45)}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(255,46,77,.7)}
+.btn-ghost{border:1.5px solid var(--cyan);color:var(--cyan)}
+.btn-ghost:hover{background:rgba(39,230,255,.1);box-shadow:0 0 22px rgba(39,230,255,.35)}
+.btn-gold{background:var(--gold);color:#1b1405;box-shadow:0 0 22px rgba(255,201,60,.4)}
+.btn-gold:hover{transform:translateY(-2px)}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}#boot .coin,#boot .insert,.tick-track,.float-coin,.live-dot{animation:none!important}*{scroll-behavior:auto!important}}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:7rem 1.4rem 4rem;background:#07070C;overflow:hidden}
+#heroGame{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0;cursor:pointer;touch-action:manipulation}
+/* voile : sombre dans la zone du titre, laisse respirer le jeu en bas */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,12,.92) 0%,rgba(7,7,12,.86) 45%,rgba(7,7,12,.55) 72%,rgba(7,7,12,.14) 100%)}
+.hero .wrap{position:relative;z-index:2;pointer-events:none}
+.hero .wrap a,.hero .wrap .badge{pointer-events:auto}
+.hero h1{text-shadow:0 2px 24px rgba(7,7,12,.6)}
+.hero p{text-shadow:0 1px 12px rgba(7,7,12,.8)}
+/* CONSOLE D'ARCADE : tout le texte du jeu vit ici, jamais sur le titre.
+   Mobile/laptop -> barre en haut ; grand écran -> colonne sur le côté droit. */
+.game-hud{position:absolute;z-index:3;pointer-events:none;font-family:var(--px);
+  left:50%;top:4.7rem;transform:translateX(-50%);
+  display:flex;flex-direction:row;align-items:center;gap:1.1rem;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(20,20,28,.74),rgba(13,13,21,.74));
+  border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;
+  padding:.55rem 1.05rem;backdrop-filter:blur(5px);box-shadow:0 6px 26px rgba(0,0,0,.55)}
+.game-hud .gh-1up{font-size:.42rem;color:var(--red);letter-spacing:.1em;animation:blink 1.1s steps(2) infinite}
+.game-hud .col{display:flex;flex-direction:column;gap:.28rem;align-items:flex-start}
+.game-hud .gh-lab{font-size:.38rem;color:var(--muted);letter-spacing:.08em}
+.game-hud .gh-score{font-size:.62rem;color:var(--gold)}
+.game-hud .gh-hi{font-size:.46rem;color:var(--cream)}
+.game-hud .gh-status{font-size:.42rem;line-height:1.7;color:var(--cyan);letter-spacing:.04em;max-width:150px;white-space:normal}
+.game-hud.blink .gh-status{animation:blink 1s steps(2) infinite}
+.game-hud.over .gh-status{color:var(--red)}
+.game-hud.rec .gh-status{color:var(--gold)}
+@media(min-width:1560px){
+  .game-hud{left:auto;right:1.6rem;top:50%;transform:translateY(-50%);
+    flex-direction:column;align-items:flex-start;gap:.7rem;width:148px;white-space:normal;
+    border-top:none;border-left:3px solid var(--gold)}
+  .game-hud .gh-score{font-size:.72rem}
+}
+@media(max-width:700px){.game-hud{top:auto;bottom:calc(var(--strip,180px) + 16px);left:50%;right:auto;transform:translateX(-50%);flex-direction:row;align-items:center;gap:.7rem;padding:.4rem .8rem;border-top:3px solid var(--gold);border-left:none;width:auto;white-space:nowrap}.game-hud .gh-1up{display:none}.game-hud .gh-status{font-size:.4rem;max-width:150px}}
+/* ===== MOBILE : bande de jeu dédiée et visible en bas du hero ===== */
+@media(max-width:700px){
+  .hero{--strip:clamp(170px,25vh,220px);padding-top:5.2rem;padding-bottom:calc(var(--strip) + 12px)}
+  #heroGame{top:auto;bottom:0;height:var(--strip)}
+  /* voile : transparent sur la bande de jeu, sombre au-dessus (texte lisible) */
+  .hero::before{background:linear-gradient(to top,
+     rgba(7,7,12,0) 0,
+     rgba(7,7,12,.05) calc(var(--strip) - 26px),
+     rgba(7,7,12,.86) calc(var(--strip) + 26px),
+     rgba(7,7,12,.95) 100%)}
+  .hero h1{font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.06}
+  .hero p{margin:1rem 0 1.5rem}
+  .hero-badges{margin-top:1.2rem;gap:.5rem}
+  .hero .btn{padding:.85rem 1.35rem}
+}
+/* ===== LEADERBOARD Top 5 mondial ===== */
+.lb{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lb-list{list-style:none;display:grid;gap:.55rem;max-width:560px;margin-top:1.6rem}
+.lb-list li{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:1rem;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:.85rem 1.15rem}
+.lb-list .lb-rk{font-family:var(--px);font-size:.66rem;color:var(--muted)}
+.lb-list .lb-nm{font-weight:700;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-list .lb-sc{font-family:var(--px);font-size:.7rem;color:var(--gold)}
+.lb-list li:nth-child(1){border-color:var(--gold);box-shadow:0 0 24px rgba(255,201,60,.16)}
+.lb-list li:nth-child(1) .lb-rk{color:var(--gold)}
+.lb-list li:nth-child(2){border-color:rgba(207,211,218,.5)} .lb-list li:nth-child(2) .lb-rk{color:#cfd3da}
+.lb-list li:nth-child(3){border-color:rgba(224,160,100,.5)} .lb-list li:nth-child(3) .lb-rk{color:#e0a064}
+.lb-empty{color:var(--muted);font-style:italic;background:transparent!important;border:none!important;padding:.4rem 0!important}
+/* fenêtre de saisie du pseudo */
+.lb-prompt{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(5,5,7,.8);backdrop-filter:blur(4px);padding:1.2rem}
+.lb-prompt.show{display:flex}
+.lb-card{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:1.8rem 1.6rem;max-width:360px;width:100%;text-align:center;box-shadow:0 0 50px rgba(255,201,60,.25)}
+.lb-card .lb-top{font-family:var(--px);font-size:1rem;color:var(--gold);margin-bottom:1rem;text-shadow:0 0 18px rgba(255,201,60,.5)}
+.lb-card p{color:var(--cream);margin-bottom:1.1rem}.lb-card p b{color:var(--gold);font-family:var(--px);font-size:.78rem}
+.lb-card input{width:100%;background:var(--night);border:1px solid var(--line);border-radius:10px;color:var(--cream);font-family:var(--px);font-size:.78rem;padding:.9rem 1rem;text-align:center;text-transform:uppercase;letter-spacing:.05em;outline:none}
+.lb-card input:focus{border-color:var(--cyan)}
+.lb-btns{display:flex;gap:.7rem;margin-top:1.2rem}
+.lb-ok{flex:1;background:var(--red);color:#fff;border:none;border-radius:10px;padding:.9rem;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 0 20px rgba(255,46,77,.4)}
+.lb-skip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:.9rem 1.1rem;cursor:pointer}
+.press{font-family:var(--px);font-size:clamp(.85rem,2.6vw,1.3rem);color:var(--cyan);text-shadow:0 0 16px rgba(39,230,255,.6);margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:700;line-height:1.04;letter-spacing:-.02em;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--red);text-shadow:0 0 26px rgba(255,46,77,.55)}
+.hero p{margin:1.4rem 0 2.2rem;color:#CFCBDC;font-size:clamp(1rem,2vw,1.2rem);max-width:52ch}
+.hero-badges{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2.2rem;align-items:center}
+.badge{font-size:.85rem;background:rgba(20,20,28,.75);border:1px solid var(--line);padding:.45rem .9rem;border-radius:999px;backdrop-filter:blur(6px)}
+.badge b{color:var(--gold)}
+#openStatus{font-weight:700}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:.45rem;box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+.live-dot.off{background:var(--red);box-shadow:0 0 8px var(--red)}
+@keyframes pulse{50%{opacity:.35}}
+.float-coin{position:absolute;top:16%;right:8%;font-size:2.4rem;animation:floaty 4.5s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,201,60,.5));z-index:1}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+
+/* TICKER */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;padding:.85rem 0}
+.tick-track{display:flex;gap:3rem;width:max-content;animation:tick 28s linear infinite;font-family:var(--px);font-size:.6rem;color:var(--muted);white-space:nowrap}
+.tick-track b{color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* CHARACTER SELECT */
+.select{background:radial-gradient(700px 300px at 15% 0%,rgba(192,76,255,.08),transparent 60%),radial-gradient(700px 300px at 85% 100%,rgba(39,230,255,.07),transparent 60%)}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.2rem;margin-top:3rem}
+.char{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.7rem 1.5rem;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.char:hover{transform:translateY(-6px);border-color:var(--accent,var(--cyan));box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--accent,var(--cyan)) 30%,transparent)}
+.char::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent,var(--cyan))}
+.char .avatar{font-size:2.8rem;margin-bottom:1rem;display:inline-block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.char h3{font-family:var(--px);font-size:.7rem;letter-spacing:.05em;color:var(--accent,var(--cyan));margin-bottom:.45rem;text-transform:uppercase}
+.char .classe{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.char .when{font-size:.85rem;color:var(--muted);margin-bottom:1.1rem}
+.stat{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:.6rem;margin-bottom:.45rem}
+.stat span{font-family:var(--px);font-size:.45rem;color:var(--muted);letter-spacing:.06em}
+.bar{height:7px;background:var(--panel-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--accent,var(--cyan)),color-mix(in srgb,var(--accent,var(--cyan)) 50%,#fff))}
+
+
+
+/* POKER LADDER */
+.poker{background:radial-gradient(720px 360px at 82% -5%,rgba(255,201,60,.07),transparent 60%)}
+.poker .topline{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.season-pill{display:inline-flex;align-items:center;font-family:var(--px);font-size:.5rem;color:var(--cyan);border:1px solid var(--cyan);padding:.5rem .75rem;border-radius:6px;letter-spacing:.06em}
+.countdown{font-family:var(--px);font-size:.5rem;color:var(--gold);text-align:right;line-height:1.9}
+.countdown b{color:var(--cream)}
+.pk-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:2.2rem 0 1.5rem}
+.pk-tab{font-family:var(--px);font-size:.56rem;letter-spacing:.05em;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:.85rem 1.1rem;border-radius:9px;cursor:pointer;transition:all .18s}
+.pk-tab:hover{color:var(--cream);border-color:var(--gold)}
+.pk-tab.on{background:var(--gold);color:#1b1405;border-color:var(--gold);box-shadow:0 0 18px rgba(255,201,60,.3)}
+.pk-tab small{display:block;font-family:var(--body);font-size:.7rem;font-weight:500;margin-top:.35rem;opacity:.85;letter-spacing:0}
+.pk-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem}
+@media(max-width:900px){.pk-grid{grid-template-columns:1fr}}
+.pk-board{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pk-bhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pk-bhead h3{font-size:1.1rem}
+.pk-bhead .meta{font-family:var(--px);font-size:.45rem;color:var(--muted);letter-spacing:.06em;margin-top:.3rem}
+.pk-search{position:relative}
+.pk-search input{background:var(--night);border:1px solid var(--line);color:var(--cream);font-family:var(--body);font-size:.9rem;padding:.55rem .9rem .55rem 2rem;border-radius:8px;width:160px;outline:none}
+.pk-search input:focus{border-color:var(--cyan)}
+.pk-search::before{content:"🔎";position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-size:.8rem;opacity:.6}
+.pk-row{display:grid;grid-template-columns:50px 1fr auto auto;align-items:center;gap:1rem;padding:.65rem 1.3rem;border-bottom:1px solid rgba(42,42,56,.5);transition:background .15s}
+.pk-row:hover{background:var(--panel-2)}
+.pk-row.head{font-family:var(--px);font-size:.42rem;color:var(--muted);letter-spacing:.08em;background:var(--panel-2)}
+.pk-row.hide{display:none}
+.rk{font-family:var(--px);font-size:.7rem;color:var(--muted);text-align:center}
+.rk.m1{color:var(--gold)}.rk.m2{color:#cfd3dc}.rk.m3{color:#d8915a}
+.who{font-weight:700;display:flex;align-items:center;gap:.5rem;min-width:0}
+.who .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plat{font-family:var(--px);font-size:.4rem;background:linear-gradient(90deg,#b9c4d6,#eef3ff);color:#1a2030;padding:.2rem .4rem;border-radius:4px}
+.pts{font-family:var(--px);font-size:.6rem;color:var(--gold)}
+.played{font-size:.82rem;color:var(--muted)}
+.cutoff{display:flex;align-items:center;gap:.8rem;padding:.45rem 1.3rem;background:linear-gradient(90deg,rgba(123,224,123,.14),transparent);border-top:1px dashed var(--green);border-bottom:1px dashed var(--green)}
+.cutoff span{font-family:var(--px);font-size:.44rem;color:var(--green);letter-spacing:.06em}
+.pk-bfoot{padding:.85rem 1.3rem;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.pk-bfoot a{color:var(--cyan);text-decoration:underline}
+
+/* BEER PONG LEAGUE */
+.bpl{background:radial-gradient(720px 360px at 18% -5%,rgba(255,46,77,.08),transparent 60%)}
+.bpl-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;margin-top:2.4rem}
+@media(max-width:900px){.bpl-grid{grid-template-columns:1fr}}
+.bpl-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.6rem}
+.bpl-card h3{font-family:var(--px);font-size:.6rem;color:var(--red);letter-spacing:.08em;margin-bottom:1.2rem;text-transform:uppercase}
+.bpl-run{list-style:none;display:grid;gap:.1rem;margin:.2rem 0 .4rem;position:relative}
+.bpl-run li{display:grid;grid-template-columns:62px 1fr;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.95rem;align-items:baseline}
+.bpl-run li:last-child{border-bottom:none}
+.bpl-run .hh{font-family:var(--px);font-size:.55rem;color:var(--gold)}
+.bpl-facts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.bpl-facts span{font-size:.85rem;background:var(--night);border:1px solid var(--line);padding:.45rem .9rem;border-radius:999px}
+.bpl-facts b{color:var(--gold)}
+.bpl-quali{background:linear-gradient(150deg,rgba(255,46,77,.12),transparent),var(--panel);border-color:var(--red)}
+.bpl-quali .chain{display:grid;gap:.6rem;margin-top:.4rem}
+.bpl-quali .step{display:flex;align-items:center;gap:.7rem;font-size:.92rem}
+.bpl-quali .step .n{font-family:var(--px);font-size:.5rem;color:var(--night);background:var(--red);width:22px;height:22px;border-radius:5px;display:grid;place-items:center;flex:none}
+.bpl-quali .arrow{color:var(--muted);font-size:.8rem;margin-left:.45rem}
+.bpl-cta{display:grid;gap:.7rem;margin-top:1.4rem}
+.bpl-live{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.bpl-live a{flex:1;min-width:130px;text-align:center;border:1px solid var(--line);border-radius:9px;padding:.7rem;font-size:.85rem;font-weight:700;color:var(--cyan);transition:border-color .15s,background .15s}
+.bpl-live a:hover{border-color:var(--cyan);background:rgba(39,230,255,.08)}
+.bpl-note{font-size:.82rem;color:var(--muted);margin-top:1rem;line-height:1.55}
+.bpl-note a{color:var(--cyan);text-decoration:underline}
+.pk-side{display:flex;flex-direction:column;gap:1.4rem}
+.pk-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.3rem}
+.pk-card h3{font-family:var(--px);font-size:.6rem;color:var(--cyan);letter-spacing:.08em;margin-bottom:1.1rem;text-transform:uppercase}
+.tourney{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.tourney:last-of-type{border-bottom:none}
+.tourney .tdate b{display:block;font-size:.96rem}.tourney .tdate span{font-size:.8rem;color:var(--muted)}
+.reg{font-family:var(--px);font-size:.44rem;letter-spacing:.04em;background:var(--gold);color:#1b1405;border:none;padding:.6rem .75rem;border-radius:7px;cursor:pointer;white-space:nowrap;transition:transform .12s}
+.reg:hover{transform:scale(1.04)}
+.reg.soon{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+.pk-note{font-size:.82rem;color:var(--muted);margin-top:.9rem;line-height:1.5}
+.bigreg{display:block;text-align:center;font-weight:700;background:var(--red);color:#fff;padding:.95rem;border-radius:10px;box-shadow:0 0 22px rgba(255,46,77,.4);transition:transform .15s}
+.bigreg:hover{transform:translateY(-2px)}
+.pwarn{font-family:var(--px);font-size:.44rem;color:#8A8798;letter-spacing:.04em;line-height:2;margin-top:1.8rem;text-align:center}
+
+/* CLASSEMENT LIVE (Tournify) */
+#pix-classement .cl-sub{font-family:var(--px);font-size:.5rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin:1.6rem 0 .7rem;display:flex;align-items:center;gap:.55rem}
+#pix-classement .cl-sub:first-child{margin-top:.2rem}
+#pix-classement .cl-sub.gold{color:var(--gold)}
+#pix-classement .cl-sub::before{content:"";width:14px;height:7px;background:currentColor;clip-path:polygon(0 0,55% 0,55% 100%,0 100%,0 0,70% 0,70% 100%,100% 100%,100% 0,85% 0,85% 100%)}
+#pix-classement table{width:100%;border-collapse:collapse;font-size:.9rem}
+#pix-classement th,#pix-classement td{padding:.5rem .5rem;text-align:center;border-bottom:1px solid var(--line)}
+#pix-classement th{font-family:var(--px);font-size:.42rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:400}
+#pix-classement td.cl-team,#pix-classement th.cl-team{text-align:left;font-weight:500}
+#pix-classement td.cl-rank{color:var(--muted);width:1.7rem;font-family:var(--px);font-size:.55rem}
+#pix-classement td.cl-pts{font-weight:700;color:var(--gold)}
+#pix-classement td.cl-poule{color:var(--muted);font-size:.78rem}
+#pix-classement .cl-logo{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:.5rem;border-radius:3px;background:var(--night)}
+#pix-classement .cl-gen tbody tr:nth-child(-n+3) td.cl-rank{color:var(--gold)}
+#pix-classement .cl-gen tbody tr{background:linear-gradient(90deg,rgba(255,201,60,.06),transparent)}
+#pix-classement .cl-poules{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:.4rem 1.8rem}
+#pix-classement .cl-note{font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.5rem;line-height:1.5}
+#pix-classement .cl-empty{font-size:.9rem;color:var(--muted);margin:0}
+#pix-classement tbody tr:hover{background:rgba(39,230,255,.06)}
+#pix-classement .cl-livepill{font-family:var(--px);font-size:.45rem;color:var(--green);letter-spacing:.08em;display:inline-flex;align-items:center;gap:.45rem;border:1px solid rgba(123,224,123,.4);padding:.4rem .65rem;border-radius:999px;vertical-align:middle;margin-left:.6rem}
+#pix-classement .cl-livepill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:clpulse 1.4s infinite}
+@keyframes clpulse{50%{opacity:.3}}
+.cl-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:.3rem 0 1.6rem}
+@media(max-width:640px){.cl-podium{grid-template-columns:1fr}}
+.cl-pod{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1rem;text-align:center;position:relative;overflow:hidden}
+.cl-pod .medal{font-size:1.7rem;line-height:1}
+.cl-pod .rk{font-family:var(--px);font-size:.48rem;color:var(--muted);margin-top:.4rem;letter-spacing:.05em}
+.cl-pod .nm{font-weight:700;font-size:1.02rem;margin:.5rem 0 .2rem;line-height:1.2}
+.cl-pod .pl{font-size:.78rem;color:var(--muted)}
+.cl-pod .pt{font-family:var(--px);font-size:.8rem;margin-top:.75rem}
+.cl-pod.p1{border-color:var(--gold);box-shadow:0 0 26px rgba(255,201,60,.18);transform:translateY(-6px)}
+.cl-pod.p1 .pt{color:var(--gold)}
+.cl-pod.p2{border-color:rgba(207,211,218,.45)}.cl-pod.p2 .pt{color:#cfd3da}
+.cl-pod.p3{border-color:rgba(224,160,100,.45)}.cl-pod.p3 .pt{color:#e0a064}
+.cl-pod::after{content:"";position:absolute;inset:0;background:radial-gradient(130px 60px at 50% -12%,rgba(255,255,255,.07),transparent);pointer-events:none}
+@media(max-width:640px){.cl-pod.p1{transform:none}}
+
+/* QUEST LOG */
+.quests{background:var(--panel)}
+.quest-list{margin-top:3rem;display:grid;gap:.7rem}
+.quest{display:grid;grid-template-columns:96px 1fr auto;gap:1.3rem;align-items:center;background:var(--night);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.4rem;transition:border-color .2s,transform .2s}
+.quest:hover{border-color:var(--magenta);transform:translateX(6px)}
+.quest.now{border-color:var(--gold);box-shadow:0 0 20px rgba(255,201,60,.2)}
+.quest .day{font-family:var(--px);font-size:.62rem;color:var(--magenta);letter-spacing:.06em}
+.quest.now .day{color:var(--gold)}
+.quest .what b{display:block;font-size:1.05rem}.quest .what span{color:var(--muted);font-size:.9rem}
+.quest .xp{font-family:var(--px);font-size:.5rem;color:var(--gold);white-space:nowrap}
+.quest.off{opacity:.5}.quest.off:hover{border-color:var(--line);transform:none}
+.quest-note{margin-top:1.4rem;color:var(--muted);font-size:.92rem}.quest-note a{color:var(--cyan);text-decoration:underline}
+@media(max-width:640px){.quest{grid-template-columns:1fr;gap:.4rem}.quest .xp{display:none}}
+
+/* MENU */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:3rem}
+.menu-col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.8rem 1.6rem}
+.menu-col h3{font-family:var(--px);font-size:.62rem;color:var(--cyan);letter-spacing:.12em;margin-bottom:1.3rem;text-transform:uppercase}
+.mi{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.97rem}
+.mi:last-child{border-bottom:none}.mi b{color:var(--gold);font-family:var(--px);font-size:.62rem;white-space:nowrap}
+.happy{background:linear-gradient(150deg,rgba(255,201,60,.14),rgba(255,46,77,.1)),var(--panel);border-color:var(--gold)}
+.happy h3{color:var(--gold)}.happy .big{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.2;margin-bottom:.6rem}.happy p{color:var(--muted);font-size:.95rem}
+
+/* GALLERY */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:3rem}
+.gal-grid img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;aspect-ratio:4/3}
+.gal-grid img:hover{transform:scale(1.02);box-shadow:0 0 26px rgba(192,76,255,.3)}
+.gal-grid .tall{grid-row:span 2}.gal-grid .tall img{height:100%;aspect-ratio:auto}
+@media(max-width:760px){.gal-grid{grid-template-columns:1fr 1fr}}
+
+/* PARTY */
+.party{background:radial-gradient(600px 320px at 80% 20%,rgba(255,46,77,.12),transparent 60%),var(--panel)}
+.party-in{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;margin-top:1rem}
+@media(max-width:860px){.party-in{grid-template-columns:1fr}}
+.party-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2rem}
+.ptag{font-size:.85rem;border:1px solid var(--line);background:var(--night);padding:.45rem .9rem;border-radius:999px;color:#D8D4E4}
+.big-num{font-family:var(--px);font-size:clamp(2.4rem,6vw,4rem);color:var(--red);text-shadow:0 0 28px rgba(255,46,77,.5);line-height:1}
+.big-num-label{font-family:var(--px);font-size:.55rem;color:var(--muted);margin-top:.9rem;letter-spacing:.12em;line-height:1.8}
+
+/* INFOS */
+.infos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
+@media(max-width:760px){.infos-grid{grid-template-columns:1fr}}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.8rem 1.6rem}
+.info-card h3{font-family:var(--px);font-size:.6rem;color:var(--magenta);letter-spacing:.12em;margin-bottom:1.2rem;text-transform:uppercase}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.hours td:last-child{text-align:right;color:#D8D4E4}.hours tr:last-child td{border-bottom:none}
+.hours .today td{color:var(--gold);font-weight:700}
+.addr{font-size:1.05rem;line-height:1.7}.addr a{color:var(--cyan);text-decoration:underline}
+.info-badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.socials{display:flex;gap:.8rem;margin-top:1.4rem}
+.socials a{border:1.5px solid var(--line);border-radius:8px;padding:.6rem 1.1rem;font-weight:700;font-size:.9rem;transition:border-color .2s,color .2s}
+.socials a:hover{border-color:var(--magenta);color:var(--magenta)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:3rem 1.4rem 2.4rem;background:#08080C}
+.foot-in{max-width:1180px;margin:0 auto}
+.foot-logo{font-family:var(--px);font-size:.75rem;margin-bottom:1.2rem}.foot-logo span{color:var(--red)}
+.legal{color:#6E6B7C;font-size:.8rem;line-height:1.8;max-width:80ch}.legal b{color:#9B98A8}
+.warn{margin-top:1.4rem;font-family:var(--px);font-size:.5rem;color:#8A8798;letter-spacing:.04em;line-height:2}
+
+/* TOASTS */
+#toasts{position:fixed;bottom:1.2rem;right:1.2rem;z-index:90;display:flex;flex-direction:column;gap:.7rem}
+.toast{background:var(--panel-2);border:1px solid var(--gold);border-radius:10px;padding:.9rem 1.2rem;display:flex;gap:.8rem;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(255,201,60,.2);animation:tin .35s ease;max-width:320px}
+.toast.bye{animation:tout .4s ease forwards}
+@keyframes tin{from{transform:translateX(40px);opacity:0}}@keyframes tout{to{transform:translateX(40px);opacity:0}}
+.toast .ic{font-size:1.4rem}.toast .tt{font-family:var(--px);font-size:.48rem;color:var(--gold);letter-spacing:.08em;margin-bottom:.3rem}.toast .tx{font-size:.85rem}
+
+body.god::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);mix-blend-mode:overlay}
+/* ===== Carte type jeu (tokens + pop-up photo) ===== */
+.menu-arcade{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.6rem}
+.mcol h3{font-family:var(--px);font-size:.72rem;color:var(--cyan);letter-spacing:.1em;margin:0 0 1rem;display:flex;align-items:center;gap:.5rem;text-transform:uppercase}
+.mcol.food h3{color:var(--gold)}
+.mslot{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;width:100%;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin-bottom:.6rem;
+  color:var(--cream);text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,transform .12s,box-shadow .15s}
+.mslot:hover,.mslot:focus-visible,.mslot.open{border-color:var(--c);transform:translateY(-2px);box-shadow:0 0 22px -6px var(--c);outline:none}
+.tok{width:36px;height:36px;display:grid;place-items:center;font-size:1.15rem;background:var(--night);
+  border:2px solid var(--c);border-radius:8px;box-shadow:inset 0 0 12px -5px var(--c);flex:0 0 36px}
+.mname{font-weight:600;font-size:1rem}
+.mname small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;margin-top:.1rem}
+.mprice{font-family:var(--px);font-size:.7rem;color:var(--gold);white-space:nowrap}
+.mpop{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%) translateY(6px) scale(.96);
+  width:236px;max-width:82vw;background:var(--panel);border:2px solid var(--c);border-radius:14px;padding:.65rem;
+  opacity:0;visibility:hidden;pointer-events:none;transition:.16s;z-index:45;
+  box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 30px -12px var(--c)}
+.mslot:hover .mpop,.mslot:focus-visible .mpop,.mslot.open .mpop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0) scale(1)}
+.mpop::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--c)}
+.mpop-img{display:block;width:100%;height:132px;border-radius:9px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1b1b26,#272231)}
+.mpop-img .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;opacity:.7}
+.mpop-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mpop-cap{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.55rem .25rem .1rem}
+.mpop-cap b{font-size:.95rem}.mpop-cap .pp{font-family:var(--px);font-size:.62rem;color:var(--gold)}
+.menu-hint{margin-top:.4rem;color:var(--muted);font-size:.85rem;display:flex;align-items:center;gap:.4rem}
+.power-card{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,201,60,.12),rgba(192,76,255,.10));
+  border:1px solid rgba(255,201,60,.4);border-radius:16px;padding:1.4rem 1.6rem;display:flex;align-items:center;
+  justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.4rem}
+.power-card .pc-big{font-family:var(--px);font-size:.95rem;color:var(--gold);line-height:1.5}
+.power-card p{margin:0;color:var(--cream);max-width:42ch}
+@media(max-width:760px){.menu-arcade{grid-template-columns:1fr}}
+
+/* ===== Persos disséminés, révélés au scroll ===== */
+.perso-band{display:flex;align-items:center;gap:clamp(1.2rem,4vw,3rem);max-width:1080px;margin:0 auto;padding:clamp(2.2rem,6vw,4rem) clamp(1.2rem,5vw,2rem)}
+.perso-band.rev{flex-direction:row-reverse}
+.pb-badge{flex:0 0 auto;width:clamp(108px,22vw,150px);height:clamp(108px,22vw,150px);border-radius:24px;display:grid;place-items:center;font-size:clamp(3rem,9vw,4.4rem);background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 24%, transparent), var(--panel-2));border:2px solid var(--c);box-shadow:0 0 55px -14px var(--c), inset 0 0 30px -16px var(--c)}
+.pb-body{flex:1;min-width:0}
+.pb-eyebrow{font-family:var(--px);font-size:.56rem;letter-spacing:.12em;color:var(--c);margin-bottom:.55rem;display:flex;align-items:center;gap:.5rem}
+.pb-eyebrow::before{content:"";width:22px;height:2px;background:var(--c)}
+.pb-name{font-family:var(--px);font-size:clamp(1rem,3.4vw,1.5rem);color:var(--cream);margin:0 0 .55rem;line-height:1.25}
+.pb-class{color:var(--c);font-weight:600;font-size:.97rem;margin-bottom:.25rem}
+.pb-when{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem}
+.pb-stats{display:grid;gap:.45rem;max-width:340px}
+.pb-stat{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:.7rem}
+.pb-stat span{font-family:var(--px);font-size:.5rem;color:var(--muted);letter-spacing:.03em}
+.pb-bar{height:9px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pb-bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%, #fff));border-radius:6px}
+@media(max-width:680px){.perso-band,.perso-band.rev{flex-direction:column;text-align:center;gap:1.3rem;padding-top:2.6rem;padding-bottom:2.6rem}.pb-eyebrow{justify-content:center}.pb-stats{margin:0 auto}}
+
+/* ===== Beer Pong fusionné (condensé) ===== */
+.bpl-merged{display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem 1.6rem}
+.bpl-merged h3{font-family:var(--px);font-size:.7rem;color:var(--red);margin:0 0 1rem;letter-spacing:.04em}
+.bpm-right{border-left:1px solid var(--line);padding-left:1.6rem;display:flex;flex-direction:column;justify-content:center}
+.bpm-timeline{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.bpm-timeline span{display:inline-flex;align-items:center;gap:.4rem;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;font-size:.85rem;color:var(--muted)}
+.bpm-timeline b{color:var(--gold);font-family:var(--px);font-size:.56rem}
+.bpm-route{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.1rem}
+.rt-step{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;color:var(--cream)}
+.rt-step i{width:22px;height:22px;border-radius:6px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--px);font-size:.52rem}
+.rt-arr{color:var(--muted)}
+@media(max-width:760px){.bpl-merged{grid-template-columns:1fr;gap:1.1rem}.bpm-right{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:1.1rem}}
+
+/* ===== Persos · autocollants digitaux (côte à côte, inclinés) ===== */
+.persos-strip{max-width:1000px;margin:0 auto;padding:clamp(1.6rem,4vw,2.6rem) 1rem;text-align:center}
+.ps-eyebrow{font-family:var(--px);font-size:.56rem;letter-spacing:.1em;color:var(--muted);margin-bottom:1.3rem}
+.sticker-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.sticker{transform:rotate(var(--rot));background:var(--panel-2);border:2px solid var(--c);border-radius:14px;padding:.9rem .8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;width:128px;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 26px -14px var(--c);outline:3px solid rgba(255,255,255,.05);transition:transform .18s ease,box-shadow .18s ease}
+.sticker:hover{transform:rotate(0) translateY(-5px) scale(1.06);box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 32px -8px var(--c);z-index:3}
+.st-emo{font-size:2.3rem;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.st-name{font-family:var(--px);font-size:.5rem;color:var(--cream);text-align:center;letter-spacing:.02em;line-height:1.3}
+.st-tag{font-size:.74rem;color:var(--c);font-weight:600}
+@media(max-width:520px){.sticker{width:29%;min-width:92px;padding:.7rem .4rem}.st-emo{font-size:1.9rem}.st-name{font-size:.44rem}}
+
+/* ===== Agenda (événements à venir, hydraté) ===== */
+#agenda .agenda-list{display:grid;gap:1rem;margin-top:2.2rem}
+.ev-card{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.ev-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem}
+.ev-date .d{font-family:var(--px);font-size:1.1rem;color:var(--gold);line-height:1}
+.ev-date .m{font-size:.62rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem}
+.ev-main{flex:1;min-width:170px}
+.ev-main b{display:block;color:var(--cream);font-size:1.04rem;margin-bottom:.2rem}
+.ev-main span{color:var(--muted);font-size:.9rem}
+.ev-thumb{width:96px;height:62px;border-radius:8px;object-fit:cover}
+.ev-cta{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div id="boot" role="button" aria-label="Entrer sur le site">
+  <img class="coin" src="data:image/png;base64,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" alt="PIX Pub"><h1>PIX PUB</h1>
+  <div class="insert">INSERT COIN</div>
+  <button class="start" id="startBtn">▶ PRESS START</button>
+  <div class="hint">ou appuie n'importe où</div>
+</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#spot">PIX<span>_</span>PUB</a>
+    <span class="lvl" id="lvl">LVL 1</span>
+    <nav class="nav-links">
+      <a href="#poker">Poker</a>
+      <a href="#beerpong">Beer Pong</a>
+      <a href="#carte">Carte</a>
+      <a href="#programme">Programme</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a class="nav-cta" href="#groupes" style="margin-left:auto">Privatiser</a>
+  </div>
+  <div id="xp"></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="spot">
+  <canvas id="heroGame"></canvas>
+  <div class="wrap">
+    <div class="eyebrow gold">Nancy · Centre-ville · Depuis 2019</div>
+    <div class="press">PRESS START_</div>
+    <h1>Le bar où ta soirée devient <em>une partie.</em></h1>
+    <p>Ligue de poker, beer pong, bornes d'arcade, karaoké et cocktails maison. Ambiance décomplexée, inclusive — et le son à fond.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#poker">♠ Voir la Ligue Poker</a>
+      <a class="btn btn-ghost" href="#groupes">Privatiser · 120 joueurs</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge" id="openStatus"><span class="live-dot"></span>Statut…</span>
+      <span class="badge">⭐ <b>4,7/5</b> Google</span>
+      <span class="badge">🍺 Pinte <b>5 €</b></span>
+      <span class="badge">⚡ Happy hour <b>17h30–20h30</b></span>
+    </div>
+  </div>
+  <div class="game-hud blink" id="gameHud" aria-hidden="true">
+    <span class="gh-1up">1UP</span>
+    <div class="col"><span class="gh-lab">SCORE</span><span class="gh-score" id="ghScore">000000</span></div>
+    <div class="col"><span class="gh-lab">HI-SCORE</span><span class="gh-hi" id="ghHi">000000</span></div>
+    <span class="gh-status" id="ghStatus">▶ CLIQUE / ESPACE POUR JOUER</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="tick-track" id="tick">
+    <span>♠ POKER GRATUIT <b>MAR·MER·JEU 19H</b></span>
+    <span>🏓 TOURNOI BEER PONG <b>CHAQUE SAMEDI</b></span>
+    <span>⚜️ BEER PONG LEAGUE <b>QUALIF. CHAMPIONNAT DE FRANCE</b></span>
+    <span>🎤 KARAOKÉ <b>LE VENDREDI</b></span>
+    <span>🍺 PINTE <b>5€</b> · COCKTAIL <b>8€</b></span>
+    <span>⚡ HAPPY HOUR <b>17H30–20H30</b></span>
+    <span>🕹️ ARCADE & CONSOLES <b>EN LIBRE ACCÈS</b></span>
+  </div>
+</div>
+
+<!-- HALL OF FAME — Top 5 mondial -->
+<section class="lb" id="scores">
+  <div class="wrap">
+    <div class="eyebrow gold reveal">Arcade · Hall of Fame</div>
+    <h2 class="reveal">Top 5 — meilleurs scores</h2>
+    <p class="lead reveal">Le jeu en haut de page n'est pas qu'un décor : bats le record, et si tu entres dans le Top 5, ton pseudo s'affiche ici pour tout le monde.</p>
+    <ol class="lb-list reveal" id="lbList"><li class="lb-empty">Chargement du classement…</li></ol>
+  </div>
+</section>
+
+<!-- fenêtre : saisie du pseudo quand on entre dans le Top 5 -->
+<div class="lb-prompt" id="lbPrompt" aria-hidden="true">
+  <div class="lb-card">
+    <div class="lb-top">🏆 TOP 5 !</div>
+    <p>Score <b id="lbPromptScore">000000</b><br>Entre ton pseudo :</p>
+    <input id="lbName" type="text" maxlength="14" placeholder="TON PSEUDO" autocomplete="off" spellcheck="false">
+    <div class="lb-btns"><button id="lbOk" class="lb-ok">VALIDER</button><button id="lbSkip" class="lb-skip">passer</button></div>
+  </div>
+</div>
+
+
+
+<!-- Persos · autocollants -->
+<div class="persos-strip reveal">
+  <div class="ps-eyebrow">Six façons de jouer · choisis ton perso</div>
+  <div class="sticker-wall">
+    <div class="sticker" style="--c:var(--gold);--rot:-5deg"><span class="st-emo">🐟</span><span class="st-name">LE FISH</span><span class="st-tag">Poker</span></div>
+    <div class="sticker" style="--c:var(--red);--rot:4deg"><span class="st-emo">🍺</span><span class="st-name">LE PONGISTE</span><span class="st-tag">Beer Pong</span></div>
+    <div class="sticker" style="--c:var(--magenta);--rot:-3deg"><span class="st-emo">🎤</span><span class="st-name">LA ROCKSTAR</span><span class="st-tag">Karaoké</span></div>
+    <div class="sticker" style="--c:var(--cyan);--rot:5deg"><span class="st-emo">🕹️</span><span class="st-name">LE SPEEDRUNNER</span><span class="st-tag">Arcade</span></div>
+    <div class="sticker" style="--c:#FF9E3D;--rot:-4deg"><span class="st-emo">♟️</span><span class="st-name">LE CERVEAU</span><span class="st-tag">Quiz</span></div>
+  </div>
+</div>
+
+<!-- POKER LADDER (le pont hero → classement) -->
+<section class="poker" id="poker">
+  <div class="wrap">
+    <div class="topline">
+      <div>
+        <div class="eyebrow gold reveal">Ranked Ladder · Ligue RedCactus</div>
+        <h2 class="reveal">La Ligue Poker du PIX.</h2>
+        <p class="lead reveal">Trois soirs par semaine, classement officiel, qualifications pour les Finales Régionales. Tournois 100% gratuits — viens scorer tes points.</p>
+      </div>
+      <div class="countdown reveal" id="countdown">PROCHAIN TOURNOI<br><b>—</b></div>
+    </div>
+
+    <div class="season-pill reveal" id="seasonPill"><span class="live-dot"></span>SAISON…</div>
+
+    <div class="pk-tabs reveal" id="pkTabs"></div>
+    <div class="pk-grid reveal">
+      <div class="pk-board" id="pkBoard"></div>
+      <div class="pk-side">
+        <div class="pk-card">
+          <h3>♠ Prochains tournois</h3>
+          <div id="pkTourneys"></div>
+          <p class="pk-note">Inscription gratuite sur ton compte RedCactus. Clique pour ouvrir le tournoi.</p>
+        </div>
+        <div class="pk-card">
+          <h3>🎟️ Rejoindre la ligue</h3>
+          <a class="bigreg" href="https://poker.redcactus.fr/bar/1278" target="_blank" rel="noopener">S'inscrire sur RedCactus →</a>
+          <p class="pk-note">Crée ton compte gratuit, choisis « PIX Pub » comme bar, et tu apparais au classement dès ton premier tournoi.</p>
+        </div>
+      </div>
+    </div>
+    <p class="pwarn">18+ · JOUER COMPORTE DES RISQUES : ENDETTEMENT, ISOLEMENT, DÉPENDANCE. POUR ÊTRE AIDÉ, APPELEZ LE 09 74 75 13 13.</p>
+  </div>
+</section>
+
+
+
+<!-- BEER PONG LEAGUE -->
+<section class="bpl" id="beerpong"><span id="bpleague" style="position:absolute"></span>
+  <div class="wrap">
+    <div class="eyebrow reveal">Event · Qualificatif national</div>
+    <h2 class="reveal">Beer Pong League à Nancy.</h2>
+        <p class="lead reveal">Le PIX Pub est l'hôte officiel de l'étape <b style="color:var(--cream)">Grand Est</b> de la Beer Pong League — la compétition en duos qualificative pour le Championnat de France. Le reste du temps, <b style="color:var(--cream)">tables en accès libre</b>, et chaque <b style="color:var(--gold)">samedi</b> le tournoi maison : 6 € l'entrée, 80 € de conso à gagner. 🏓</p>
+
+    <div class="bpl-merged reveal">
+      <div class="bpm-left">
+        <h3>🏓 La soirée tournoi · le samedi</h3>
+        <div class="bpm-timeline">
+          <span><b>18h30</b> portes</span><span><b>19h45</b> émargement</span><span><b>20h00</b> matchs · 5 parties min</span><span><b>23h00</b> finale 🏆</span>
+        </div>
+        <div class="bpl-facts">
+          <span>Duos · <b>2 joueurs</b></span><span><b>+18 ans</b></span><span>Conso <b>non obligatoire</b></span>
+        </div>
+      </div>
+      <div class="bpm-right">
+        <div class="bpm-route">
+          <span class="rt-step"><i>1</i> Étape Nancy</span><span class="rt-arr">→</span><span class="rt-step"><i>2</i> Championnat de France</span><span class="rt-arr">→</span><span class="rt-step"><i>3</i> Mondiaux · Vegas</span>
+        </div>
+        <a class="bigreg" href="https://www.billetweb.fr/beerpong-league-nancy1" target="_blank" rel="noopener">🎟️ Réserver ma place sur Billetweb →</a>
+        <p class="bpl-note">Inscriptions <b>obligatoirement</b> via Billetweb — c'est ce qui valide ta place et le classement national.</p>
+      </div>
+    </div>
+
+    <div class="bpl-card reveal" style="margin-top:1.4rem">
+      <h3>🏆 Classement de la League<span class="cl-livepill"><span class="dot"></span>EN DIRECT</span></h3>
+      <p class="bpl-note" style="margin-top:0">Mis à jour automatiquement pendant les soirées de tournoi · saison en cours.</p>
+      <div id="pix-classement">
+<div class="cl-podium">
+<div class="cl-pod p1"><div class="medal">🥇</div><div class="rk">#1</div><div class="nm">LES COM&#x27;S</div><div class="pl">Poule B</div><div class="pt">10 PTS</div></div>
+<div class="cl-pod p2"><div class="medal">🥈</div><div class="rk">#2</div><div class="nm">LES CHIBRAX</div><div class="pl">Poule D</div><div class="pt">9 PTS</div></div>
+<div class="cl-pod p3"><div class="medal">🥉</div><div class="rk">#3</div><div class="nm">DREAM TEAM</div><div class="pl">Poule A</div><div class="pt">8 PTS</div></div>
+</div>
+<div class="cl-sub gold">★ Top 6 général</div>
+<table class="cl-gen"><thead><tr><th class="cl-rank">#</th><th class="cl-team">Équipe</th><th>Poule</th><th>J</th><th>+/−</th><th>Pts</th><th>Pts/J</th></tr></thead><tbody>
+<tr><td class="cl-rank">1</td><td class="cl-team">LES COM&#x27;S</td><td class="cl-poule">Poule B</td><td>6</td><td>+12</td><td class="cl-pts">10</td><td>1.67</td></tr>
+<tr><td class="cl-rank">2</td><td class="cl-team">LES CHIBRAX</td><td class="cl-poule">Poule D</td><td>5</td><td>+12</td><td class="cl-pts">9</td><td>1.8</td></tr>
+<tr><td class="cl-rank">3</td><td class="cl-team">DREAM TEAM</td><td class="cl-poule">Poule A</td><td>5</td><td>+13</td><td class="cl-pts">8</td><td>1.6</td></tr>
+<tr><td class="cl-rank">4</td><td class="cl-team">Les Ratiboiseurs</td><td class="cl-poule">Poule E</td><td>5</td><td>+11</td><td class="cl-pts">8</td><td>1.6</td></tr>
+<tr><td class="cl-rank">5</td><td class="cl-team">Oxygon</td><td class="cl-poule">Poule C</td><td>5</td><td>+10</td><td class="cl-pts">8</td><td>1.6</td></tr>
+<tr><td class="cl-rank">6</td><td class="cl-team">Bière et bête</td><td class="cl-poule">Poule C</td><td>5</td><td>+7</td><td class="cl-pts">8</td><td>1.6</td></tr>
+</tbody></table>
+<div class="cl-note">Les poules ne jouent pas toutes le même nombre de matchs · « Pts/J » = points par match. Le détail des 6 poules se charge en direct pendant les soirées de tournoi.</div>
+      </div>
+      <div class="bpl-live" style="margin-top:1.6rem">
+        <a href="https://tournifyapp.com/live/nancy1" target="_blank" rel="noopener">📊 Voir sur Tournify</a>
+        <a href="https://www.instagram.com/beerpongleague.grandest/" target="_blank" rel="noopener">📷 Dates & annonces · Instagram</a>
+      </div>
+      <!-- Rappel DEV (non affiché) : le lien Tournify change à chaque édition.
+           Mettre à jour le slug LIVE_LINK ("nancy1") à 2 endroits :
+           1) fetch_classement.php (const LIVE_LINK)
+           2) le script en bas de cette page (const LIVE_LINK) -->
+    </div>
+  </div>
+</section>
+
+
+<!-- MENU -->
+<section id="carte">
+  <div class="wrap">
+    <div class="eyebrow reveal">Inventaire</div>
+    <h2 class="reveal">La carte.</h2>
+    <p class="lead reveal">De quoi tenir la partie sans exploser le budget.</p>
+    <div class="menu-arcade" id="menuArcade">
+      <div class="mcol reveal">
+        <h3>🍺 Potions</h3>
+        <button class="mslot" style="--c:var(--cyan)" data-tok="🍺">
+          <span class="tok">🍺</span><span class="mname">Pinte pression<small>Bière locale, 50cl</small></span><span class="mprice">5 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Pinte pression" src="https://loremflickr.com/320/220/beer,pint?lock=11" onerror="this.remove()"><span class="ph">🍺</span></span><span class="mpop-cap"><b>Pinte pression</b><span class="pp">5 €</span></span></span>
+        </button>
+        <button class="mslot" style="--c:var(--cyan)" data-tok="🍹">
+          <span class="tok">🍹</span><span class="mname">Cocktail maison<small>Recette du barman</small></span><span class="mprice">8 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Cocktail maison" src="https://loremflickr.com/320/220/cocktail?lock=12" onerror="this.remove()"><span class="ph">🍹</span></span><span class="mpop-cap"><b>Cocktail maison</b><span class="pp">8 €</span></span></span>
+        </button>
+        <button class="mslot" style="--c:var(--cyan)" data-tok="🍺">
+          <span class="tok">🍺</span><span class="mname">Craft beer<small>Sélection rotative</small></span><span class="mprice">7 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Craft beer" src="https://loremflickr.com/320/220/craftbeer?lock=13" onerror="this.remove()"><span class="ph">🍺</span></span><span class="mpop-cap"><b>Craft beer</b><span class="pp">7 €</span></span></span>
+        </button>
+        <button class="mslot" style="--c:var(--cyan)" data-tok="🥃">
+          <span class="tok">🥃</span><span class="mname">Shooter<small>Pour relancer la partie</small></span><span class="mprice">4 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Shooter" src="https://loremflickr.com/320/220/shot,drink?lock=14" onerror="this.remove()"><span class="ph">🥃</span></span><span class="mpop-cap"><b>Shooter</b><span class="pp">4 €</span></span></span>
+        </button>
+      </div>
+      <div class="mcol food reveal">
+        <h3>🍕 Ravitaillement</h3>
+        <button class="mslot" style="--c:var(--gold)" data-tok="🍕">
+          <span class="tok">🍕</span><span class="mname">Pizza PIX<small>Pâte maison, généreuse</small></span><span class="mprice">11 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Pizza PIX" src="https://loremflickr.com/320/220/pizza?lock=21" onerror="this.remove()"><span class="ph">🍕</span></span><span class="mpop-cap"><b>Pizza PIX</b><span class="pp">11 €</span></span></span>
+        </button>
+        <button class="mslot" style="--c:var(--gold)" data-tok="🥗">
+          <span class="tok">🥗</span><span class="mname">Poke bowl<small>Frais, équilibré</small></span><span class="mprice">12 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Poke bowl" src="https://loremflickr.com/320/220/pokebowl?lock=22" onerror="this.remove()"><span class="ph">🥗</span></span><span class="mpop-cap"><b>Poke bowl</b><span class="pp">12 €</span></span></span>
+        </button>
+        <button class="mslot" style="--c:var(--gold)" data-tok="🧀">
+          <span class="tok">🧀</span><span class="mname">Planche apéro<small>À partager à 2-3</small></span><span class="mprice">14 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Planche apéro" src="https://loremflickr.com/320/220/charcuterie,board?lock=23" onerror="this.remove()"><span class="ph">🧀</span></span><span class="mpop-cap"><b>Planche apéro</b><span class="pp">14 €</span></span></span>
+        </button>
+        <button class="mslot" style="--c:var(--gold)" data-tok="🌮">
+          <span class="tok">🌮</span><span class="mname">Nachos<small>Cheddar fondu, jalapeños</small></span><span class="mprice">8 €</span>
+          <span class="mpop"><span class="mpop-img"><img loading="lazy" alt="Nachos" src="https://loremflickr.com/320/220/nachos?lock=24" onerror="this.remove()"><span class="ph">🌮</span></span><span class="mpop-cap"><b>Nachos</b><span class="pp">8 €</span></span></span>
+        </button>
+      </div>
+      <div class="power-card reveal">
+        <div class="pc-big">⚡ Happy Hour<br>17h30 → 20h30</div>
+        <p>Tous les jours d'ouverture. Lance ta soirée au meilleur prix.</p>
+      </div>
+    </div>
+    <div class="menu-hint reveal">👆 Survole (ou touche) un article pour voir la photo.</div>
+  </div>
+</section>
+
+
+<!-- QUEST LOG -->
+<section class="quests" id="programme">
+  <div class="wrap">
+    <div class="eyebrow reveal">Quest log</div>
+    <h2 class="reveal">Ta semaine au PIX.</h2>
+    <div class="quest-list" id="questList">
+      <div class="quest reveal" data-day="1"><span class="day">LUN</span><div class="what"><b>Session chill</b><span>Arcade, consoles et jeux de plateau en libre accès — jusqu'à 00h30</span></div><span class="xp">+50 XP</span></div>
+      <div class="quest reveal" data-day="2"><span class="day">MAR</span><div class="what"><b>Tournoi Poker gratuit · 19h</b><span>Format Deepstack — ouvert à tous</span></div><span class="xp">+150 XP</span></div>
+      <div class="quest reveal" data-day="3"><span class="day">MER</span><div class="what"><b>Tournoi Poker gratuit · 19h</b><span>Le rendez-vous du milieu de semaine</span></div><span class="xp">+150 XP</span></div>
+      <div class="quest reveal" data-day="4"><span class="day">JEU</span><div class="what"><b>Tournoi Poker gratuit · 19h</b><span>Dernière chance de la semaine pour scorer</span></div><span class="xp">+150 XP</span></div>
+      <div class="quest reveal" data-day="5"><span class="day">VEN</span><div class="what"><b>Karaoké déjanté</b><span>Pour ceux qui chantent faux, mais avec le cœur</span></div><span class="xp">+200 XP</span></div>
+      <div class="quest reveal" data-day="6"><span class="day">SAM</span><div class="what"><b>Tournoi Beer Pong</b><span>6 € par joueur · 80 € de conso à gagner</span></div><span class="xp">+300 XP</span></div>
+      <div class="quest off reveal" data-day="0"><span class="day">DIM</span><div class="what"><b>Respawn</b><span>Fermé — on recharge les barils</span></div><span class="xp">REPOS</span></div>
+    </div>
+    <p class="quest-note reveal">+ soirées Magic, tournois Mario Kart, quiz et blind tests selon la programmation — suis-nous sur <a href="https://www.instagram.com/pixpubnancy/" target="_blank" rel="noopener">Instagram</a>.</p>
+  </div>
+</section>
+
+
+
+
+<!-- GALLERY -->
+<!-- ÉVÉNEMENTS À VENIR (hydraté depuis content.json) -->
+<section id="agenda" class="quests" style="display:none">
+  <div class="wrap">
+    <div class="eyebrow reveal in">À l'affiche</div>
+    <h2 class="reveal in">Événements à venir.</h2>
+    <div class="agenda-list" id="agendaList"></div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="eyebrow reveal">Screenshots</div>
+    <h2 class="reveal">Le spot, en vrai.</h2>
+    <div class="gal-grid" id="galGrid">
+      <a class="tall reveal" href="#galerie"><img src="https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522342.jpg" alt="Salle principale du PIX Pub" loading="lazy"></a>
+      <div class="reveal"><img src="https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522344.jpg" alt="Comptoir du bar de nuit sous les néons" loading="lazy"></div>
+      <div class="reveal"><img src="https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522343.jpg" alt="Coin gaming avec écrans" loading="lazy"></div>
+      <div class="reveal"><img src="https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522347.jpg" alt="Cocktails sous néons violets" loading="lazy"></div>
+      <div class="reveal"><img src="https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522346.jpg" alt="Pizza sur planche" loading="lazy"></div>
+      <div class="reveal"><img src="https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522348.jpg" alt="Cible de fléchettes" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTY -->
+<section class="party" id="groupes">
+  <div class="wrap">
+    <div class="eyebrow reveal">Mode multijoueur</div>
+    <div class="party-in">
+      <div>
+        <h2 class="reveal">Privatise pour ta team.</h2>
+        <p class="lead reveal">Anniversaire, EVG/EVJF, afterwork, pot de départ ou soirée étudiante : on met le lieu en mode privé. Écrans, sono, beer pong et arcade inclus.</p>
+        <div class="party-tags reveal"><span class="ptag">🎂 Anniversaires</span><span class="ptag">🤵 EVG / 👰 EVJF</span><span class="ptag">💼 Afterworks</span><span class="ptag">🎓 Soirées étudiantes</span><span class="ptag">👋 Pots de départ</span></div>
+        <div class="cta-row reveal"><a class="btn btn-red" href="tel:+33977737905">📞 09 77 73 79 05</a><a class="btn btn-ghost" href="https://www.instagram.com/pixpubnancy/" target="_blank" rel="noopener">DM sur Instagram</a></div>
+      </div>
+      <div class="reveal" style="text-align:center"><div class="big-num">120</div><div class="big-num-label">JOUEURS MAX<br>EN LOBBY</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section id="infos">
+  <div class="wrap">
+    <div class="eyebrow reveal">Point de spawn</div>
+    <h2 class="reveal">Nous trouver.</h2>
+    <div class="infos-grid">
+      <div class="info-card reveal">
+        <h3>📍 Coordonnées</h3>
+        <p class="addr"><span id="cAddr">2 rue du Cardinal Tisserant<br>54000 Nancy</span> — centre-ville<br><br>🚋 Tram T1 · arrêt Point Central<br>🚶 À 11 min à pied de la gare<br><br>📞 <a id="cPhone" href="tel:+33977737905">09 77 73 79 05</a><br>🗺️ <a href="https://www.google.com/maps/search/?api=1&query=2%20Rue%20du%20Cardinal%20Tisserant%2054000%20Nancy&query_place_id=ChIJ5Q3WopqZlEcRswKzT-LyTFk" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+        <div class="info-badges"><span class="badge">♿ Accessible PMR</span><span class="badge">📶 Wi-Fi</span><span class="badge">⭐ 4,7/5 Google</span></div>
+        <div class="socials"><a id="cInsta" href="https://www.instagram.com/pixpubnancy/" target="_blank" rel="noopener">Instagram</a><a id="cFb" href="https://www.facebook.com/p/PIX-Pub-61569531249857/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div class="info-card reveal">
+        <h3>🕗 Horaires</h3>
+        <table class="hours" id="hoursTable">
+          <tr data-day="1"><td>Lundi</td><td>17h30 – 00h30</td></tr>
+          <tr data-day="2"><td>Mardi</td><td>17h30 – 02h00</td></tr>
+          <tr data-day="3"><td>Mercredi</td><td>17h30 – 02h00</td></tr>
+          <tr data-day="4"><td>Jeudi</td><td>17h30 – 02h00</td></tr>
+          <tr data-day="5"><td>Vendredi</td><td>17h30 – 02h00</td></tr>
+          <tr data-day="6"><td>Samedi</td><td>17h30 – 02h00</td></tr>
+          <tr data-day="0"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+        <p style="margin-top:1.1rem;color:var(--muted);font-size:.88rem">⚡ Happy hour tous les jours d'ouverture, de 17h30 à 20h30.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo">PIX<span>_</span>PUB — GAME OVER ? INSERT COIN.</div>
+    <p class="legal"><b>PIX Pub</b> — établissement exploité par la SARL <b>REFORGED GAMING</b> · SIRET 849 915 814 00016 · Code APE 56.30Z (débits de boissons) · Gérant et directeur de la publication : Julien Charbey · Siège social : 2 rue du Cardinal Tisserant, 54000 Nancy · Anciennement Meltdown Nancy. Mentions complémentaires (hébergeur, confidentialité, cookies) à compléter à la mise en ligne.</p>
+    <p class="warn">L'ABUS D'ALCOOL EST DANGEREUX POUR LA SANTÉ. À CONSOMMER AVEC MODÉRATION.<br>LA VENTE D'ALCOOL EST INTERDITE AUX MINEURS DE MOINS DE 18 ANS.</p>
+  </div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- CONFIG LIVE ---- */
+  var PROXY_BASE = "/poker-proxy.php"; // proxy PHP en ligne -> classement live ; vide = données figées
+  var BAR_ID = 1278;
+  var POKER = {"bar": "PIX Pub", "barId": 1278, "season": "N°61 - Printemps / Été 2026", "seasonId": 38, "championships": [{"id": 9262, "name": "Pix Pub - mardi", "nQualified": 5, "nPlayers": 85, "ranking": [{"rank": 1, "username": "ggsoud", "points": 245, "nPlayed": 5, "platinum": false}, {"rank": 2, "username": "Arik777", "points": 210, "nPlayed": 5, "platinum": false}, {"rank": 3, "username": "Guilbbo_", "points": 205, "nPlayed": 5, "platinum": false}, {"rank": 4, "username": "quelqun", "points": 200, "nPlayed": 4, "platinum": false}, {"rank": 5, "username": "Tristan54", "points": 185, "nPlayed": 5, "platinum": false}, {"rank": 6, "username": "J7ean", "points": 145, "nPlayed": 2, "platinum": false}, {"rank": 7, "username": "Adlolo_54", "points": 130, "nPlayed": 3, "platinum": false}, {"rank": 8, "username": "Zouzouenpeluche", "points": 130, "nPlayed": 4, "platinum": false}, {"rank": 9, "username": "Maxoupichou", "points": 130, "nPlayed": 4, "platinum": false}, {"rank": 10, "username": "Matdemi54", "points": 130, "nPlayed": 5, "platinum": true}, {"rank": 11, "username": "Deepjacks", "points": 125, "nPlayed": 3, "platinum": false}, {"rank": 12, "username": "Pierre88", "points": 125, "nPlayed": 4, "platinum": false}, {"rank": 13, "username": "Cycou", "points": 110, "nPlayed": 4, "platinum": false}, {"rank": 14, "username": "samirun", "points": 105, "nPlayed": 4, "platinum": false}, {"rank": 15, "username": "Dassaque", "points": 100, "nPlayed": 2, "platinum": false}, {"rank": 16, "username": "djrick1607", "points": 100, "nPlayed": 4, "platinum": true}, {"rank": 17, "username": "As Ventura", "points": 95, "nPlayed": 4, "platinum": false}, {"rank": 18, "username": "ivan54", "points": 95, "nPlayed": 3, "platinum": false}, {"rank": 19, "username": "Mm_jonhson", "points": 95, "nPlayed": 5, "platinum": false}, {"rank": 20, "username": "Lexa54", "points": 90, "nPlayed": 2, "platinum": false}, {"rank": 21, "username": "Jesapelegroot", "points": 90, "nPlayed": 2, "platinum": false}, {"rank": 22, "username": "Gegette", "points": 90, "nPlayed": 4, "platinum": false}, {"rank": 23, "username": "latrack", "points": 85, "nPlayed": 4, "platinum": false}, {"rank": 24, "username": "Loneska", "points": 80, "nPlayed": 3, "platinum": false}, {"rank": 25, "username": "PandaMekong", "points": 80, "nPlayed": 3, "platinum": false}, {"rank": 26, "username": "maxlem", "points": 80, "nPlayed": 4, "platinum": false}, {"rank": 27, "username": "complex54", "points": 75, "nPlayed": 4, "platinum": false}, {"rank": 28, "username": "NYB54", "points": 75, "nPlayed": 3, "platinum": false}, {"rank": 29, "username": "MarcLgz", "points": 70, "nPlayed": 2, "platinum": false}, {"rank": 30, "username": "Clempau7", "points": 65, "nPlayed": 1, "platinum": false}, {"rank": 31, "username": "robzzer", "points": 65, "nPlayed": 1, "platinum": false}, {"rank": 32, "username": "Tatawey", "points": 65, "nPlayed": 4, "platinum": false}, {"rank": 33, "username": "Mithrandeal", "points": 50, "nPlayed": 1, "platinum": false}, {"rank": 34, "username": "ChiefMonkey", "points": 50, "nPlayed": 1, "platinum": false}, {"rank": 35, "username": "Aullene", "points": 50, "nPlayed": 3, "platinum": false}, {"rank": 36, "username": "Matuchiha", "points": 50, "nPlayed": 4, "platinum": false}, {"rank": 37, "username": "OneJinxMan", "points": 45, "nPlayed": 1, "platinum": false}, {"rank": 38, "username": "Dread", "points": 45, "nPlayed": 2, "platinum": false}, {"rank": 39, "username": "Thithis", "points": 45, "nPlayed": 3, "platinum": false}, {"rank": 40, "username": "Komen", "points": 45, "nPlayed": 3, "platinum": false}, {"rank": 41, "username": "MatteoLG", "points": 40, "nPlayed": 1, "platinum": false}, {"rank": 42, "username": "rea54", "points": 40, "nPlayed": 2, "platinum": false}, {"rank": 43, "username": "dong54", "points": 40, "nPlayed": 4, "platinum": false}, {"rank": 44, "username": "Stecalemo", "points": 40, "nPlayed": 4, "platinum": false}, {"rank": 45, "username": "Lilian fund", "points": 35, "nPlayed": 2, "platinum": true}, {"rank": 46, "username": "Yoda.", "points": 35, "nPlayed": 3, "platinum": false}, {"rank": 47, "username": "natanovic", "points": 35, "nPlayed": 3, "platinum": false}, {"rank": 48, "username": "Mandie", "points": 35, "nPlayed": 3, "platinum": false}, {"rank": 49, "username": "Fowl CL", "points": 30, "nPlayed": 2, "platinum": false}, {"rank": 50, "username": "norberachtyr@gmail.com", "points": 30, "nPlayed": 2, "platinum": false}, {"rank": 51, "username": "Vicos54", "points": 25, "nPlayed": 1, "platinum": false}, {"rank": 52, "username": "bober", "points": 25, "nPlayed": 2, "platinum": false}, {"rank": 53, "username": "titoulbf", "points": 25, "nPlayed": 2, "platinum": false}, {"rank": 54, "username": "aloïs", "points": 20, "nPlayed": 1, "platinum": false}, {"rank": 55, "username": "adammhr", "points": 20, "nPlayed": 1, "platinum": false}, {"rank": 56, "username": "Larenta54", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 57, "username": "Chouchouu", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 58, "username": "hugo.lagrange@gmx.fr", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 59, "username": "merwane", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 60, "username": "IamGroot", "points": 20, "nPlayed": 2, "platinum": true}, {"rank": 61, "username": "riioo13", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 62, "username": "Wiktor", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 63, "username": "M3anless", "points": 15, "nPlayed": 1, "platinum": false}, {"rank": 64, "username": "POLOO", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 65, "username": "Floptimus Prime", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 66, "username": "thomms52", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 67, "username": "Tardor", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 68, "username": "Umarust", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 69, "username": "Raph123", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 70, "username": "Jijiyou", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 71, "username": "Jized", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 72, "username": "Zamnezia", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 73, "username": "Sylke", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 74, "username": "Alexandregolf", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 75, "username": "Toria", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 76, "username": "Lestens", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 77, "username": "Kayali", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 78, "username": "raphavall", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 79, "username": "Labricot", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 80, "username": "Rinna18", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 81, "username": "Zarkov", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 82, "username": "Johhh", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 83, "username": "Hancy", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 84, "username": "celiangel", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 85, "username": "Pigata", "points": 10, "nPlayed": 1, "platinum": false}]}, {"id": 9092, "name": "Pix Pub - mercredi", "nQualified": 5, "nPlayers": 88, "ranking": [{"rank": 1, "username": "latrack", "points": 315, "nPlayed": 5, "platinum": false}, {"rank": 2, "username": "Toria", "points": 190, "nPlayed": 5, "platinum": false}, {"rank": 3, "username": "Jijiyou", "points": 170, "nPlayed": 5, "platinum": false}, {"rank": 4, "username": "ggsoud", "points": 165, "nPlayed": 4, "platinum": false}, {"rank": 5, "username": "dong54", "points": 165, "nPlayed": 4, "platinum": false}, {"rank": 6, "username": "complex54", "points": 150, "nPlayed": 4, "platinum": false}, {"rank": 7, "username": "sat54", "points": 140, "nPlayed": 5, "platinum": false}, {"rank": 8, "username": "NYB54", "points": 125, "nPlayed": 4, "platinum": false}, {"rank": 9, "username": "PhyPhish", "points": 120, "nPlayed": 2, "platinum": false}, {"rank": 10, "username": "Deepjacks", "points": 120, "nPlayed": 4, "platinum": false}, {"rank": 11, "username": "Stecalemo", "points": 120, "nPlayed": 4, "platinum": false}, {"rank": 12, "username": "rea54", "points": 115, "nPlayed": 4, "platinum": false}, {"rank": 13, "username": "Mzrnmi", "points": 105, "nPlayed": 5, "platinum": false}, {"rank": 14, "username": "Floptimus Prime", "points": 95, "nPlayed": 4, "platinum": false}, {"rank": 15, "username": "nathan_poker", "points": 90, "nPlayed": 3, "platinum": false}, {"rank": 16, "username": "bober", "points": 90, "nPlayed": 4, "platinum": false}, {"rank": 17, "username": "Abouyacacha", "points": 90, "nPlayed": 5, "platinum": false}, {"rank": 18, "username": "IamGroot", "points": 80, "nPlayed": 1, "platinum": true}, {"rank": 19, "username": "Larenta54", "points": 80, "nPlayed": 3, "platinum": false}, {"rank": 20, "username": "Maxoupichou", "points": 80, "nPlayed": 3, "platinum": false}, {"rank": 21, "username": "Tifof", "points": 80, "nPlayed": 5, "platinum": false}, {"rank": 22, "username": "Salamie", "points": 75, "nPlayed": 2, "platinum": false}, {"rank": 23, "username": "MissGrey", "points": 70, "nPlayed": 1, "platinum": false}, {"rank": 24, "username": "Tessog", "points": 70, "nPlayed": 1, "platinum": false}, {"rank": 25, "username": "Zouzouenpeluche", "points": 70, "nPlayed": 4, "platinum": false}, {"rank": 26, "username": "Matuchiha", "points": 70, "nPlayed": 4, "platinum": false}, {"rank": 27, "username": "Johhh", "points": 65, "nPlayed": 1, "platinum": false}, {"rank": 28, "username": "robzzer", "points": 65, "nPlayed": 3, "platinum": false}, {"rank": 29, "username": "M3anless", "points": 65, "nPlayed": 3, "platinum": false}, {"rank": 30, "username": "Oiseaudenuit", "points": 60, "nPlayed": 2, "platinum": false}, {"rank": 31, "username": "J7ean", "points": 60, "nPlayed": 2, "platinum": false}, {"rank": 32, "username": "Ober54", "points": 60, "nPlayed": 3, "platinum": false}, {"rank": 33, "username": "Tristan54", "points": 60, "nPlayed": 3, "platinum": false}, {"rank": 34, "username": "Mm_jonhson", "points": 60, "nPlayed": 4, "platinum": false}, {"rank": 35, "username": "Matdemi54", "points": 55, "nPlayed": 1, "platinum": true}, {"rank": 36, "username": "Arik777", "points": 55, "nPlayed": 1, "platinum": false}, {"rank": 37, "username": "Sylke", "points": 55, "nPlayed": 1, "platinum": false}, {"rank": 38, "username": "merwane", "points": 55, "nPlayed": 1, "platinum": false}, {"rank": 39, "username": "Adlolo_54", "points": 55, "nPlayed": 3, "platinum": false}, {"rank": 40, "username": "Kiwiwiwi", "points": 50, "nPlayed": 1, "platinum": false}, {"rank": 41, "username": "Mikadu54BZH", "points": 50, "nPlayed": 2, "platinum": false}, {"rank": 42, "username": "Wiktor", "points": 50, "nPlayed": 3, "platinum": false}, {"rank": 43, "username": "Djedje54", "points": 45, "nPlayed": 1, "platinum": false}, {"rank": 44, "username": "Jized", "points": 45, "nPlayed": 1, "platinum": false}, {"rank": 45, "username": "Shinkarma", "points": 45, "nPlayed": 1, "platinum": false}, {"rank": 46, "username": "Mandie", "points": 45, "nPlayed": 4, "platinum": false}, {"rank": 47, "username": "anto88", "points": 40, "nPlayed": 2, "platinum": false}, {"rank": 48, "username": "Diablotin54", "points": 40, "nPlayed": 2, "platinum": false}, {"rank": 49, "username": "stcherbi", "points": 35, "nPlayed": 1, "platinum": false}, {"rank": 50, "username": "titoulbf", "points": 35, "nPlayed": 2, "platinum": false}, {"rank": 51, "username": "norberachtyr@gmail.com", "points": 30, "nPlayed": 2, "platinum": false}, {"rank": 52, "username": "OPIDQ", "points": 30, "nPlayed": 3, "platinum": false}, {"rank": 53, "username": "Amanite", "points": 25, "nPlayed": 1, "platinum": false}, {"rank": 54, "username": "samirun", "points": 20, "nPlayed": 1, "platinum": false}, {"rank": 55, "username": "Joseph_Poker", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 56, "username": "POLOO", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 57, "username": "comma", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 58, "username": "Dread", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 59, "username": "Full Sentimental", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 60, "username": "Diabloo", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 61, "username": "Thithis", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 62, "username": "Aullene", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 63, "username": "RadiateurFou", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 64, "username": "Rathus", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 65, "username": "mams054000", "points": 15, "nPlayed": 1, "platinum": false}, {"rank": 66, "username": "Anus Carlsen", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 67, "username": "Cleair", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 68, "username": "bengen21", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 69, "username": "SiriusFrey", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 70, "username": "PandaMekong", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 71, "username": "aloïs", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 72, "username": "Pierre88", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 73, "username": "Umaru", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 74, "username": "Oudatchi", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 75, "username": "Jesapelegroot", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 76, "username": "Pilab54", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 77, "username": "Gegette", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 78, "username": "Komen", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 79, "username": "Remi_bld", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 80, "username": "adammhr", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 81, "username": "François dR", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 82, "username": "Tedleg54", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 83, "username": "skyister", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 84, "username": "PiXeL", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 85, "username": "thomms52", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 86, "username": "yannbidon", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 87, "username": "Yoda.", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 88, "username": "Rinna18", "points": 10, "nPlayed": 1, "platinum": false}]}, {"id": 9506, "name": "PIX Pub - Jeudi", "nQualified": 3, "nPlayers": 62, "ranking": [{"rank": 1, "username": "Jesapelegroot", "points": 210, "nPlayed": 3, "platinum": false}, {"rank": 2, "username": "Yoda.", "points": 205, "nPlayed": 4, "platinum": false}, {"rank": 3, "username": "Mandie", "points": 190, "nPlayed": 5, "platinum": false}, {"rank": 4, "username": "Matdemi54", "points": 160, "nPlayed": 3, "platinum": true}, {"rank": 5, "username": "ggsoud", "points": 155, "nPlayed": 4, "platinum": false}, {"rank": 6, "username": "OneJinxMan", "points": 140, "nPlayed": 3, "platinum": false}, {"rank": 7, "username": "Tifof", "points": 130, "nPlayed": 3, "platinum": false}, {"rank": 8, "username": "djrick1607", "points": 110, "nPlayed": 2, "platinum": true}, {"rank": 9, "username": "Lilian fund", "points": 100, "nPlayed": 5, "platinum": true}, {"rank": 10, "username": "Larenta54", "points": 95, "nPlayed": 3, "platinum": false}, {"rank": 11, "username": "MaelllP", "points": 85, "nPlayed": 3, "platinum": false}, {"rank": 12, "username": "bober", "points": 85, "nPlayed": 2, "platinum": false}, {"rank": 13, "username": "Loneska", "points": 80, "nPlayed": 1, "platinum": false}, {"rank": 14, "username": "OPIDQ", "points": 80, "nPlayed": 1, "platinum": false}, {"rank": 15, "username": "RickHochet", "points": 80, "nPlayed": 2, "platinum": false}, {"rank": 16, "username": "Kiwiwiwi", "points": 80, "nPlayed": 2, "platinum": false}, {"rank": 17, "username": "merwane", "points": 80, "nPlayed": 3, "platinum": false}, {"rank": 18, "username": "Zouzouenpeluche", "points": 80, "nPlayed": 3, "platinum": false}, {"rank": 19, "username": "Rathus", "points": 80, "nPlayed": 4, "platinum": false}, {"rank": 20, "username": "titoulbf", "points": 70, "nPlayed": 1, "platinum": false}, {"rank": 21, "username": "MatteoLG", "points": 70, "nPlayed": 1, "platinum": false}, {"rank": 22, "username": "Djedje54", "points": 70, "nPlayed": 3, "platinum": false}, {"rank": 23, "username": "Van Buren", "points": 65, "nPlayed": 2, "platinum": false}, {"rank": 24, "username": "Stecalemo", "points": 65, "nPlayed": 4, "platinum": false}, {"rank": 25, "username": "Mm_jonhson", "points": 55, "nPlayed": 2, "platinum": false}, {"rank": 26, "username": "norberachtyr@gmail.com", "points": 55, "nPlayed": 2, "platinum": false}, {"rank": 27, "username": "Toria", "points": 55, "nPlayed": 3, "platinum": false}, {"rank": 28, "username": "NYB54", "points": 55, "nPlayed": 4, "platinum": false}, {"rank": 29, "username": "Floptimus Prime", "points": 45, "nPlayed": 1, "platinum": false}, {"rank": 30, "username": "Lïets", "points": 45, "nPlayed": 1, "platinum": false}, {"rank": 31, "username": "dong54", "points": 40, "nPlayed": 2, "platinum": false}, {"rank": 32, "username": "MissGrey", "points": 40, "nPlayed": 2, "platinum": false}, {"rank": 33, "username": "sat54", "points": 35, "nPlayed": 1, "platinum": false}, {"rank": 34, "username": "Tedleg54", "points": 35, "nPlayed": 1, "platinum": false}, {"rank": 35, "username": "Guilbbo_", "points": 35, "nPlayed": 3, "platinum": false}, {"rank": 36, "username": "Oiseaudenuit", "points": 30, "nPlayed": 1, "platinum": false}, {"rank": 37, "username": "Itacaine", "points": 30, "nPlayed": 1, "platinum": false}, {"rank": 38, "username": "Mikadu54BZH", "points": 25, "nPlayed": 1, "platinum": false}, {"rank": 39, "username": "latrack", "points": 25, "nPlayed": 1, "platinum": false}, {"rank": 40, "username": "Wiktor", "points": 25, "nPlayed": 2, "platinum": false}, {"rank": 41, "username": "riioo13", "points": 25, "nPlayed": 2, "platinum": false}, {"rank": 42, "username": "Marcotesta", "points": 20, "nPlayed": 1, "platinum": false}, {"rank": 43, "username": "chicken_draw", "points": 20, "nPlayed": 2, "platinum": false}, {"rank": 44, "username": "Cleair", "points": 15, "nPlayed": 1, "platinum": false}, {"rank": 45, "username": "Full Sentimental", "points": 15, "nPlayed": 1, "platinum": false}, {"rank": 46, "username": "Dassaque", "points": 15, "nPlayed": 1, "platinum": false}, {"rank": 47, "username": "hugo.lagrange@gmx.fr", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 48, "username": "POLOO", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 49, "username": "Aljix", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 50, "username": "Fowl CL", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 51, "username": "J7ean", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 52, "username": "Nono54", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 53, "username": "samirun", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 54, "username": "natanovic", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 55, "username": "Salamie", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 56, "username": "Sylke", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 57, "username": "Lélé15", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 58, "username": "Slustène", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 59, "username": "StanShady0", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 60, "username": "KBR311", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 61, "username": "proutnette", "points": 10, "nPlayed": 1, "platinum": false}, {"rank": 62, "username": "Booskii", "points": 10, "nPlayed": 1, "platinum": false}]}]};
+  var UPCOMING = {"mardi": [["Mardi 16 juin", "19h00", 118308], ["Mardi 23 juin", "19h00", 118309], ["Mardi 30 juin", "19h00", null]], "mercredi": [["Mercredi 17 juin", "19h00", 115588], ["Mercredi 24 juin", "19h00", 115589], ["Mercredi 1 juil.", "19h00", null]], "jeudi": [["Jeudi 18 juin", "19h00", null], ["Jeudi 25 juin", "19h00", null], ["Jeudi 2 juil.", "19h00", null]]};
+  var TABKEYS = ["mardi","mercredi","jeudi"];
+
+  /* ---- boot ---- */
+  var boot = document.getElementById('boot');
+  function startGame(){ boot.classList.add('off'); }
+  boot.addEventListener('click', startGame);
+  document.getElementById('startBtn').addEventListener('click', function(e){ e.stopPropagation(); startGame(); });
+  document.addEventListener('keydown', function(){ if(!boot.classList.contains('off')) startGame(); }, {once:true});
+  if(reduced){ setTimeout(startGame, 400); }
+
+  /* ---- ticker loop ---- */
+  var tick = document.getElementById('tick'); tick.innerHTML += tick.innerHTML;
+
+  /* ---- XP bar ---- */
+  var xp = document.getElementById('xp'), lvl = document.getElementById('lvl');
+  function onScroll(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight); p=Math.max(0,Math.min(1,p||0)); xp.style.width=(p*100)+'%'; lvl.textContent='LVL '+(Math.floor(p*4)+1); }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---- reveal ---- */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---- toasts / achievements ---- */
+  var toasts=document.getElementById('toasts'), fired={};
+  function toast(t,x,ic){ var d=document.createElement('div'); d.className='toast'; d.innerHTML='<span class="ic">'+ic+'</span><div><div class="tt">'+t+'</div><div class="tx">'+x+'</div></div>'; toasts.appendChild(d); setTimeout(function(){ d.classList.add('bye'); setTimeout(function(){d.remove();},450); },4200); }
+  function ach(key,sel,t,x,ic){ var el=document.querySelector(sel); if(!el)return; var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!fired[key]){ fired[key]=true; toast(t,x,ic); o.disconnect(); } }); },{threshold:.3}); o.observe(el); }
+  ach('poker','#poker','SUCCÈS DÉBLOQUÉ','Ladder repéré. Le leader est à battre.','♠');
+  ach('carte','#carte','SUCCÈS DÉBLOQUÉ','Inventaire consulté. Pinte à 5 €.','🍺');
+  ach('infos','#infos','SUCCÈS DÉBLOQUÉ','Point de spawn localisé. À ce soir ?','📍');
+
+  /* ---- POKER LADDER render ---- */
+  document.getElementById('seasonPill').innerHTML='<span class="live-dot"></span>'+(POKER.season||'SAISON EN COURS').toUpperCase();
+  var tabsEl=document.getElementById('pkTabs'), CUR=0;
+  function dayOf(c){ return TABKEYS.find(function(k){return c.name.toLowerCase().indexOf(k)>-1;})||c.name; }
+  function buildTabs(){
+    tabsEl.innerHTML='';
+    POKER.championships.forEach(function(c,i){
+      var day=dayOf(c);
+      var b=document.createElement('button'); b.className='pk-tab'+(i===CUR?' on':''); b.dataset.day=day;
+      b.innerHTML=day.toUpperCase()+'<small>'+c.nPlayers+' joueurs · top '+c.nQualified+'</small>';
+      b.onclick=function(){ select(i); }; tabsEl.appendChild(b);
+    });
+  }
+  function medal(r){ return r===1?'rk m1':r===2?'rk m2':r===3?'rk m3':'rk'; }
+  var PK_LIMIT=5;
+  function renderBoard(c){
+    var top=c.ranking.slice(0,PK_LIMIT);
+    var rows=top.map(function(p){
+      var mk=p.rank===1?'🥇':p.rank===2?'🥈':p.rank===3?'🥉':p.rank;
+      return '<div class="pk-row" data-name="'+p.username.toLowerCase()+'"><div class="'+medal(p.rank)+'">'+mk+'</div>'+
+        '<div class="who"><span class="name">'+p.username+'</span>'+(p.platinum?'<span class="plat">PLAT</span>':'')+'</div>'+
+        '<div class="pts">'+p.points+' pts</div><div class="played">'+p.nPlayed+' parties</div></div>';
+    });
+    if(c.nQualified>0 && c.nQualified<top.length){
+      rows.splice(c.nQualified,0,'<div class="cutoff"><span>▲ ZONE DE QUALIFICATION — FINALE RÉGIONALE (TOP '+c.nQualified+')</span></div>');
+    }
+    document.getElementById('pkBoard').innerHTML=
+      '<div class="pk-bhead"><div><h3>'+c.name+'</h3><div class="meta">TOP 5 · '+POKER.season+'</div></div>'+
+      '<div class="pk-search"><input type="text" placeholder="Trouve-toi…" oninput="window.__pkfilter(this.value)"></div></div>'+
+      '<div class="pk-row head"><div>RANG</div><div>JOUEUR</div><div>POINTS</div><div>JOUÉS</div></div>'+rows.join('')+
+      '<div class="pk-bfoot"><span>'+c.nPlayers+' joueurs classés au total</span><a href="https://poker.redcactus.fr/bar/'+BAR_ID+'" target="_blank" rel="noopener">Classement complet sur RedCactus →</a></div>';
+  }
+  function renderTourneys(day){
+    var list=UPCOMING[day]||[];
+    document.getElementById('pkTourneys').innerHTML=list.map(function(t){
+      var btn=t[2]?'<a class="reg" href="https://poker.redcactus.fr/bar/'+BAR_ID+'" target="_blank" rel="noopener">S\'INSCRIRE</a>':'<span class="reg soon">BIENTÔT</span>';
+      return '<div class="tourney"><div class="tdate"><b>'+t[0]+'</b><span>'+t[1]+' · gratuit</span></div>'+btn+'</div>';
+    }).join('');
+  }
+  window.__pkfilter=function(q){
+    q=(q||'').trim().toLowerCase();
+    document.querySelectorAll('#pkBoard .pk-row').forEach(function(r){
+      if(!r.dataset.name) return;
+      r.classList.toggle('hide', q && r.dataset.name.indexOf(q)===-1);
+    });
+  };
+  function select(i){ CUR=i; document.querySelectorAll('.pk-tab').forEach(function(t,j){ t.classList.toggle('on',j===i); }); renderBoard(POKER.championships[i]); renderTourneys(document.querySelectorAll('.pk-tab')[i].dataset.day); }
+  buildTabs(); select(0);
+
+  /* ---- live fetch via proxy (optionnel) ---- */
+  function normalize(j){
+    var order={mardi:0,mercredi:1,jeudi:2};
+    var champs=(j.championships||[]).slice().sort(function(a,b){
+      function k(c){ var n=c.name.toLowerCase(); for(var d in order){ if(n.indexOf(d)>-1) return order[d]; } return 9; } return k(a)-k(b);
+    });
+    return { season: POKER.season, championships: champs.map(function(c){
+      return { id:c.id, name:c.name, nQualified:c.nQualified, nPlayers:(c.ranking||[]).length,
+        ranking:(c.ranking||[]).map(function(p){ return {rank:p.rank,username:p.username,points:p.points,nPlayed:p.nPlayed,platinum:p.isPlatinum}; }) }; }) };
+  }
+  async function goLive(){
+    if(!PROXY_BASE) return;
+    try{
+      var sep=PROXY_BASE.indexOf('?')>-1?'&':'?';
+      var url=PROXY_BASE+sep+'seasonId='+(POKER.seasonId||38)+'&barId='+BAR_ID;
+      var r=await fetch(url,{headers:{'Accept':'application/json'}}); if(!r.ok) throw 0;
+      var j=await r.json(); if(j && j.championships){ POKER=normalize(j); buildTabs(); select(CUR<POKER.championships.length?CUR:0); }
+    }catch(e){ /* fallback données embarquées */ }
+  }
+  goLive();
+
+
+  /* ---- horaires : statut ouvert + jour surligné ---- */
+  var OPEN={1:[1050,1470],2:[1050,1560],3:[1050,1560],4:[1050,1560],5:[1050,1560],6:[1050,1560],0:null}; // minutes, close>1440 = lendemain
+  var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function fmt(m){ m=m%1440; var h=Math.floor(m/60),mm=m%60; return h+'h'+(mm<10?'0'+mm:mm); }
+  function status(){
+    var now=new Date(), d=now.getDay(), cur=now.getHours()*60+now.getMinutes(), el=document.getElementById('openStatus');
+    var open=false, closeAt=null;
+    if(OPEN[d]){ var s=OPEN[d][0],e=OPEN[d][1]; if(cur>=s && cur< (e>1440?1440:e)){ open=true; closeAt=e; } }
+    var prev=(d+6)%7; if(!open && OPEN[prev] && OPEN[prev][1]>1440){ if(cur < (OPEN[prev][1]-1440)){ open=true; closeAt=OPEN[prev][1]; } }
+    if(open){ el.innerHTML='<span class="live-dot"></span><b style="color:var(--green)">Ouvert</b> · ferme à '+fmt(closeAt); }
+    else { var nd=d; for(var i=1;i<=7;i++){ var c=(d+i)%7; if(OPEN[c]){ nd=c; break; } } el.innerHTML='<span class="live-dot off"></span><b style="color:var(--red)">Fermé</b> · ouvre '+(nd===( (d+1)%7 )?'demain':DAYS[nd])+' 17h30'; }
+  }
+  status(); setInterval(status,60000);
+  var td=new Date().getDay(); var hr=document.querySelector('.hours tr[data-day="'+td+'"]'); if(hr) hr.classList.add('today');
+  var q=document.querySelector('.quest[data-day="'+td+'"]'); if(q) q.classList.add('now');
+
+  /* ---- planning cyclique : on réordonne pour démarrer à aujourd'hui ---- */
+  (function(){
+    var list=document.querySelector('.quest-list'); if(!list) return;
+    var items=Array.prototype.slice.call(list.querySelectorAll('.quest'));
+    items.sort(function(a,b){
+      return ((+a.dataset.day - td + 7) % 7) - ((+b.dataset.day - td + 7) % 7);
+    });
+    items.forEach(function(it){ list.appendChild(it); }); // les jours passés repartent en fin de cycle
+  })();
+
+  /* ---- compte à rebours prochain événement ---- */
+  var SCHED=[ {d:2,h:19,t:'Poker · Mardi'},{d:3,h:19,t:'Poker · Mercredi'},{d:4,h:19,t:'Poker · Jeudi'},{d:5,h:21,t:'Karaoké'},{d:6,h:21,t:'Beer Pong'} ];
+  function nextEvent(){
+    var now=new Date(), best=null,bt='';
+    SCHED.forEach(function(s){ var x=new Date(now); var add=(s.d-now.getDay()+7)%7; x.setDate(now.getDate()+add); x.setHours(s.h,0,0,0); if(x<=now) x.setDate(x.getDate()+7); if(!best||x<best){best=x;bt=s.t;} });
+    return {when:best,label:bt};
+  }
+  function tickCountdown(){
+    var n=nextEvent(), diff=n.when-new Date(); if(diff<0) diff=0;
+    var dd=Math.floor(diff/86400000), hh=Math.floor(diff%86400000/3600000), mm=Math.floor(diff%3600000/60000);
+    document.getElementById('countdown').innerHTML='PROCHAIN : '+n.label.toUpperCase()+'<br><b>'+(dd>0?dd+'J ':'')+hh+'H '+mm+'M</b>';
+  }
+  tickCountdown(); setInterval(tickCountdown,60000);
+
+
+  /* ---- HERO : PIX RUNNER (fond plein écran ; textes du jeu dans la console latérale) ---- */
+  (function(){
+    var cv=document.getElementById('heroGame'); if(!cv) return;
+    var ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+    var Wc=0,Hc=0,DPR=1,GY=0;
+    function baseResize(){
+      DPR=Math.min(2, window.devicePixelRatio||1);
+      var r=cv.getBoundingClientRect(); Wc=Math.max(1,r.width|0); Hc=Math.max(1,r.height|0);
+      cv.width=(Wc*DPR)|0; cv.height=(Hc*DPR)|0;
+      ctx.setTransform(DPR,0,0,DPR,0,0); ctx.imageSmoothingEnabled=false;
+      GY=Hc-34;
+    }
+
+    var C={star:'#3c3c52',star2:'#5a5a78',sky1:'#101019',sky2:'#0c0c14',
+           ground:'#1B1B26',groundTop:'#2A2A38',brick:'#23232f',
+           gold:'#FFC93C',goldD:'#C28F12',goldL:'#FFE89A',
+           red:'#FF2E4D',redD:'#C5102F',cyan:'#27E6FF',magenta:'#C04CFF',skin:'#F2C49B',cream:'#F2EFE6'};
+
+    var PX=3, SPR_H=0, SPR_W=0, U=1, SP0=0, SPMAX=0, ACCEL=0, MOB=false, JV=-6.8, GRAV=0.42, AIR=0;
+    var PAL={'r':C.red,'s':C.skin,'c':C.cyan,'d':'#16161A','w':'#fff'};
+    var RUN=[[
+      "....rrrr....","...rrrrrr...","...ssssss...","...s.ws.w...","...ssssss...","....ssss....",
+      "..cccccccc..",".c.ccccccc..","....cccc....","....dddd....","...dd..dd...","...d....d...","..dd....dd..","............"],[
+      "....rrrr....","...rrrrrr...","...ssssss...","...s.ws.w...","...ssssss...","....ssss....",
+      "..ccccccc...",".c.cccccc.c.","....cccc....","....dddd....","....d..d....","...dd..dd...","...d....d...","............"]];
+    SPR_H=RUN[0].length*PX; SPR_W=RUN[0][0].length*PX;
+    function drawSprite(sp,x,y){ for(var r=0;r<sp.length;r++)for(var c=0;c<sp[r].length;c++){ var k=sp[r][c]; if(k==='.')continue; ctx.fillStyle=PAL[k]; ctx.fillRect(x+c*PX,y+r*PX,PX,PX); } }
+
+    // décor sur TOUTE la hauteur (comme un vrai fond) — derrière le voile sombre
+    var stars=[],sky=[];
+    function buildBg(){ stars=[]; for(var i=0;i<90;i++) stars.push({x:Math.random()*Wc,y:Math.random()*(Hc-60),s:Math.random()<.3?2:1,v:.04+Math.random()*.13});
+      sky=[]; var x=0; while(x<Wc+40){ var w=18+((Math.random()*34)|0), hh=40+((Math.random()*Math.max(60,Hc*0.42))|0); sky.push({x:x,w:w,h:hh}); x+=w+3; } }
+    function resize(){ baseResize(); buildBg();
+      MOB = Wc <= 700;                    // téléphone : config dédiée (validée par simulation)
+      // avatar : petit & lisible sur mobile (un avatar large devient injouable à basse vitesse), plus gros sur desktop
+      PX = MOB ? 3 : (Wc<1440 ? 5 : 6);
+      SPR_H = RUN[0].length*PX; SPR_W = RUN[0][0].length*PX;
+      // vitesse proportionnelle à la largeur → même ressenti/difficulté sur mobile et desktop
+      U = Math.max(0.62, Math.min(1.35, Wc/1180));
+      SP0 = 4.4*U; SPMAX = 10.4*U; ACCEL = 0.0016*U;
+      // saut plus long sur mobile (gravité plus douce) → fenêtre de réaction confortable sur petit écran
+      GRAV = MOB ? 0.36 : 0.42; AIR = 2*(-JV)/GRAV;
+    }
+    resize(); window.addEventListener('resize',resize);
+
+    // ---- console HTML (tout le texte du jeu) ----
+    var hud=document.getElementById('gameHud'),
+        elScore=document.getElementById('ghScore'), elHi=document.getElementById('ghHi'), elStatus=document.getElementById('ghStatus');
+    function pad(n){ return String(n|0).padStart(6,'0'); }
+    function setStatus(txt,mode){ if(elStatus) elStatus.textContent=txt;
+      if(hud){ hud.classList.toggle('over', mode==='over'); hud.classList.toggle('rec', mode==='rec'); hud.classList.toggle('blink', mode!=='play'); } }
+
+    var STATE='ATTRACT', hi=0; try{ hi=parseInt(localStorage.getItem('pix_hiscore'),10)||0; }catch(e){}
+    if(elHi) elHi.textContent=pad(hi);
+    var t=0, skyOff=0, gndOff=0, overAt=0, flash=0, newRecord=false;
+    var speed,score,player,coins,cups,pops,parts,nextCoin,nextCup;
+    // JV / GRAV / AIR sont déclarés plus haut et (re)calculés dans resize() selon mobile/desktop
+    function reset(){ speed=SP0; score=0; coins=[]; cups=[]; pops=[]; parts=[]; newRecord=false;
+      nextCoin=t+40; nextCup=t+170; player={x:Math.max(48,Wc*0.10),y:GY-SPR_H,vy:0,onG:true,coyote:0}; }
+    reset();
+
+    function jump(){ if(player.onG||player.coyote>0){ player.vy=JV; player.onG=false; player.coyote=0; } }
+    function startPlay(){ reset(); STATE='PLAY'; setStatus('↑ / ESPACE : SAUTE','play'); }
+    function toAttract(){ reset(); STATE='ATTRACT'; setStatus('▶ CLIQUE / ESPACE POUR JOUER',''); }
+    function gameOver(){ STATE='OVER'; overAt=t; flash=10;
+      if(score>hi){ hi=score|0; newRecord=true; try{ localStorage.setItem('pix_hiscore',String(hi)); }catch(e){} if(elHi) elHi.textContent=pad(hi); }
+      for(var j=0;j<18;j++) parts.push({x:player.x+SPR_W/2,y:player.y+SPR_H/2,vx:(Math.random()-.5)*3.4,vy:-Math.random()*2.8,a:1,c:Math.random()<.5?C.red:C.cream});
+      if(qualifies(score|0)){ setStatus('TOP 5 MONDIAL !\n\u2605 ENTRE TON PSEUDO \u2605','rec'); askName(score|0); }
+      else setStatus(newRecord ? ('GAME OVER\n\u2605 NOUVEAU RECORD \u2605\nESPACE = REJOUER') : ('GAME OVER\nESPACE / CLIC = REJOUER'), newRecord?'rec':'over'); }
+
+    function press(){ if(reduced||promptOpen) return;
+      if(STATE==='ATTRACT') startPlay(); else if(STATE==='PLAY') jump(); else if(STATE==='OVER'&&t-overAt>20) startPlay(); }
+    cv.addEventListener('click', press);
+    // tactile : tap = saut, swipe = scroll de la page (mobile fluide, jamais bloqué)
+    var tch=null;
+    cv.addEventListener('touchstart', function(e){ var p=e.touches[0]; tch={x:p.clientX,y:p.clientY,move:false}; }, {passive:true});
+    cv.addEventListener('touchmove', function(e){ if(!tch) return; var p=e.touches[0];
+      if(Math.abs(p.clientX-tch.x)>12 || Math.abs(p.clientY-tch.y)>12) tch.move=true; }, {passive:true});
+    cv.addEventListener('touchend', function(e){ if(tch && !tch.move){ e.preventDefault(); press(); } tch=null; }, {passive:false});
+    var inView=true;
+    new IntersectionObserver(function(es){ es.forEach(function(en){ inView=en.isIntersecting; if(!inView&&STATE!=='ATTRACT') toAttract(); }); },{threshold:.2}).observe(cv);
+    document.addEventListener('keydown', function(e){
+      if(!inView||promptOpen) return;
+      if(STATE==='ATTRACT'){ if(e.code==='Space'||e.code==='ArrowUp'){ e.preventDefault(); startPlay(); } }
+      else if(STATE==='PLAY'){ if(e.code==='Space'||e.code==='ArrowUp'){ e.preventDefault(); jump(); } else if(e.code==='Escape'){ toAttract(); } }
+      else if(STATE==='OVER'){ if((e.code==='Space'||e.code==='Enter')&&t-overAt>20){ e.preventDefault(); startPlay(); } else if(e.code==='Escape'){ toAttract(); } }
+    });
+    // saut à hauteur variable : relâcher tôt = petit saut (feeling type dino)
+    document.addEventListener('keyup', function(e){ if(STATE==='PLAY' && (e.code==='Space'||e.code==='ArrowUp') && player && player.vy<0) player.vy*=0.5; });
+
+    /* ===== Top 5 mondial — scores.php (repli localStorage si backend absent) ===== */
+    var SCORES_URL='./scores.php', board=[], boardMode='server', promptOpen=false, pendingScore=0;
+    function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function renderBoard(){ var el=document.getElementById('lbList'); if(!el) return;
+      if(!board.length){ el.innerHTML='<li class="lb-empty">Sois le premier à entrer dans le Top 5 🍺</li>'; return; }
+      el.innerHTML=board.slice(0,5).map(function(e,i){ return '<li><span class="lb-rk">#'+(i+1)+'</span><span class="lb-nm">'+escH(e.name)+'</span><span class="lb-sc">'+pad(e.score)+'</span></li>'; }).join(''); }
+    function loadBoard(){ fetch(SCORES_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ board=(d&&d.top)||[]; boardMode='server'; renderBoard(); })
+      .catch(function(){ try{ board=JSON.parse(localStorage.getItem('pix_board')||'[]'); }catch(e){ board=[]; } boardMode='local'; renderBoard(); }); }
+    function qualifies(s){ return s>0 && (board.length<5 || s>board[board.length-1].score); }
+    function submitScore(name,s){
+      if(boardMode==='server'){ return fetch(SCORES_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,score:s})})
+        .then(function(r){return r.json();}).then(function(d){ if(d&&d.top){ board=d.top; renderBoard(); } }).catch(function(){}); }
+      board.push({name:name,score:s}); board.sort(function(a,b){return b.score-a.score;}); board=board.slice(0,5);
+      try{ localStorage.setItem('pix_board',JSON.stringify(board)); }catch(e){} renderBoard(); return Promise.resolve();
+    }
+    function askName(s){ promptOpen=true; pendingScore=s|0;
+      var ov=document.getElementById('lbPrompt'), inp=document.getElementById('lbName'), sc=document.getElementById('lbPromptScore');
+      if(sc) sc.textContent=pad(s); if(inp){ try{ inp.value=localStorage.getItem('pix_name')||''; }catch(e){} }
+      if(ov){ ov.classList.add('show'); setTimeout(function(){ if(inp) inp.focus(); },60); } }
+    function closePrompt(){ promptOpen=false; var ov=document.getElementById('lbPrompt'); if(ov) ov.classList.remove('show'); }
+    (function(){ var inp=document.getElementById('lbName'), ok=document.getElementById('lbOk'), skip=document.getElementById('lbSkip'); if(!inp) return;
+      function go(){ var nm=(inp.value||'').trim().slice(0,14)||'ANON'; try{ localStorage.setItem('pix_name',nm); }catch(e){} submitScore(nm,pendingScore); closePrompt(); setStatus('SCORE ENREGISTRÉ !\n\u2605 ESPACE = REJOUER','rec'); }
+      if(ok) ok.addEventListener('click',go);
+      if(skip) skip.addEventListener('click',function(){ closePrompt(); setStatus('GAME OVER\nESPACE / CLIC = REJOUER','over'); });
+      inp.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Enter'){ e.preventDefault(); go(); } else if(e.key==='Escape'){ closePrompt(); } });
+    })();
+    loadBoard();
+
+    function spawnCoins(){ var high=Math.random()<.38, n=2+((Math.random()*4)|0), yy=high?GY-44:GY-22;
+      for(var i=0;i<n;i++) coins.push({x:Wc+12+i*16,y:yy,ph:Math.random()*6}); nextCoin=t+(80+Math.random()*90); }
+    function spawnCup(){
+      var d=Math.min(1,Math.max(0,(speed-SP0)/(SPMAX-SP0)));   // 0 = début, 1 = vitesse max
+      // plus on accélère, plus les gobelets hauts/larges deviennent fréquents
+      var r=Math.random(), c;
+      // obstacles plus petits sur mobile (avatar petit + écart court = franchissable même à basse vitesse)
+      var OB = MOB ? {small:{w:10,h:14}, tall:{w:10,h:22}, wide:{w:20,h:14}}
+                   : {small:{w:14,h:17}, tall:{w:14,h:26}, wide:{w:30,h:17}};
+      if(r < .60-.30*d) c={w:OB.small.w,h:OB.small.h};            // petit
+      else if(r < .85-.10*d) c={w:OB.tall.w,h:OB.tall.h};        // haut
+      else c={w:OB.wide.w,h:OB.wide.h};                          // large
+      c.x=Wc+16; cups.push(c);
+      // grappes à haute difficulté (comme les cactus groupés du dino)
+      if(d>.45 && Math.random() < .15+.35*d){
+        var c2={w:(Math.random()<.5?OB.small.w:OB.wide.w), h:(Math.random()<.5?OB.small.h:OB.tall.h)};
+        c2.x=c.x + c.w + 5 + (Math.random()*8|0); cups.push(c2);
+      }
+      // écart TOUJOURS > portée d'un saut (franchissable), proportionnel à l'écran (mobile = ok)
+      var jumpPx=AIR*speed, minGap=jumpPx*1.25+42*U;
+      var slack=((175-95*d)+Math.random()*(150-70*d))*U; if(slack<0) slack=0;
+      nextCup=t+(minGap+slack)/speed;
+    }
+    function drawCup(c){ var x=c.x|0, top=GY-c.h;
+      ctx.fillStyle=C.redD; ctx.fillRect(x,top,c.w,c.h);
+      ctx.fillStyle=C.red;  ctx.fillRect(x+1,top+1,c.w-2,c.h-2);
+      ctx.fillStyle=C.goldL;ctx.fillRect(x+1,top,c.w-2,2);
+      ctx.fillStyle='#fff'; ctx.fillRect(x+2,top+3,1,c.h-5); }
+
+    function frame(){
+      t++;
+      var playing=(STATE==='PLAY'), demo=(STATE==='ATTRACT');
+      if(STATE!=='OVER'){
+        if(playing){ speed=Math.min(SPMAX, speed+ACCEL); score+=speed*0.15; if(elScore) elScore.textContent=pad(score); }
+        skyOff=(skyOff+speed*0.14)%(Wc+40); gndOff=(gndOff+speed)%8;
+        stars.forEach(function(s){ s.x-=s.v; if(s.x<0)s.x=Wc; });
+        if(t>=nextCoin) spawnCoins();
+        if(t>=nextCup) spawnCup();
+        coins.forEach(function(cn){ cn.x-=speed; cn.ph+=.16; }); coins=coins.filter(function(cn){return cn.x>-14;});
+        cups.forEach(function(c){ c.x-=speed; }); cups=cups.filter(function(c){return c.x>-26;});
+        if(demo&&player.onG){ var must=false;
+          for(var i=0;i<cups.length;i++){ var dx=cups[i].x-player.x; if(dx>14&&dx<Math.max(46,AIR*speed*.62)){ must=true; break; } }
+          if(!must) for(var i=0;i<coins.length;i++){ var cn=coins[i]; if(cn.y<GY-32&&cn.x-player.x>20&&cn.x-player.x<52){ must=true; break; } }
+          if(must) jump(); }
+        if(player.onG) player.coyote=6; else if(player.coyote>0) player.coyote--;
+        player.vy+=GRAV; player.y+=player.vy; if(player.y>=GY-SPR_H){ player.y=GY-SPR_H; player.vy=0; player.onG=true; }
+        coins=coins.filter(function(cn){ var dx=cn.x-(player.x+SPR_W/2), dy=cn.y-(player.y+SPR_H/2);
+          if(dx*dx+dy*dy<170){ if(playing){ score+=100; if(elScore) elScore.textContent=pad(score); } pops.push({x:cn.x,y:cn.y-6,a:1});
+            for(var j=0;j<6;j++) parts.push({x:cn.x,y:cn.y,vx:(Math.random()-.5)*2,vy:-Math.random()*2,a:1,c:C.goldL}); return false; } return true; });
+        if(playing){ var px1=player.x+PX,px2=player.x+SPR_W-PX,py2=player.y+SPR_H;
+          for(var i=0;i<cups.length;i++){ var c=cups[i]; if(px2>c.x+2&&px1<c.x+c.w-2&&py2>GY-c.h+3){ gameOver(); break; } } }
+      }
+      pops.forEach(function(p){ p.y-=.5; p.a-=.02; }); pops=pops.filter(function(p){return p.a>0;});
+      parts.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.12; p.a-=.035; }); parts=parts.filter(function(p){return p.a>0;});
+      if(flash>0) flash--;
+
+      /* DRAW — décor plein écran, AUCUN gros texte (il est dans la console HTML) */
+      ctx.clearRect(0,0,Wc,Hc);
+      stars.forEach(function(s){ ctx.fillStyle=s.s===2?C.star2:C.star; ctx.fillRect(s.x|0,s.y|0,s.s,s.s); });
+      sky.forEach(function(k){ var x=((k.x-skyOff)%(Wc+40)+(Wc+40))%(Wc+40)-20;
+        ctx.fillStyle=C.sky1; ctx.fillRect(x|0,GY-k.h,k.w,k.h);
+        if(((k.x|0)%5)===0){ ctx.fillStyle=((k.x|0)%2)?C.magenta:C.cyan; ctx.fillRect((x+3)|0,GY-k.h+5,2,2); } });
+      ctx.fillStyle=C.ground; ctx.fillRect(0,GY,Wc,Hc-GY);
+      ctx.fillStyle=C.groundTop; ctx.fillRect(0,GY,Wc,2);
+      ctx.fillStyle=C.brick; for(var gx=-8;gx<Wc;gx+=8){ ctx.fillRect((gx-gndOff)|0,GY+6,6,3); ctx.fillRect((gx-gndOff+4)|0,GY+14,6,3); }
+      cups.forEach(drawCup);
+      coins.forEach(function(cn){ var cw=Math.max(1,(7*Math.abs(Math.cos(cn.ph)))|0);
+        ctx.fillStyle=C.goldD; ctx.fillRect((cn.x-cw/2)|0,(cn.y-4)|0,cw,10);
+        ctx.fillStyle=C.gold;  ctx.fillRect((cn.x-cw/2)|0,(cn.y-3)|0,cw,8);
+        if(cw>3){ ctx.fillStyle=C.goldL; ctx.fillRect((cn.x-1)|0,(cn.y-3)|0,1,6); } });
+      // "+100" : reste près du sol (jamais vers le titre)
+      var floorClamp=Hc*0.55;
+      ctx.font='bold 9px monospace'; ctx.textAlign='left';
+      pops.forEach(function(p){ if(p.y<floorClamp) return; ctx.globalAlpha=Math.max(0,p.a); ctx.fillStyle=C.gold; ctx.fillText('+100',p.x|0,p.y|0); });
+      ctx.globalAlpha=1;
+      parts.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.a); ctx.fillStyle=p.c||C.goldL; ctx.fillRect(p.x|0,p.y|0,2,2); });
+      ctx.globalAlpha=1;
+      if(STATE!=='OVER' || ((t-overAt)>>2)%2===0) drawSprite(RUN[(playing||demo)?(t>>3)&1:0], player.x|0, player.y|0);
+      // flash rouge bref au crash, confiné au bas de l'écran
+      if(flash>0){ ctx.fillStyle='rgba(255,46,77,'+(flash/20)+')'; ctx.fillRect(0,Hc*0.6,Wc,Hc*0.4); }
+    }
+
+    if(reduced){ setStatus('DEMO',''); coins.push({x:Wc*0.4,y:GY-22,ph:0},{x:Wc*0.4+18,y:GY-22,ph:1},{x:Wc*0.6,y:GY-44,ph:2}); cups.push({x:Wc*0.72,w:10,h:12}); nextCoin=1e9; nextCup=1e9; frame(); return; }
+    // Pas de temps fixe : la simulation tourne à 60 Hz même sur écran 120/144 Hz
+    var _last=performance.now(), _acc=0, STEP=1000/60;
+    (function loop(now){
+      now = now || performance.now();
+      _acc += now - _last; _last = now;
+      if(_acc > 250) _acc = 250;            // évite l'emballement après un onglet en arrière-plan
+      var n=0; while(_acc >= STEP && n < 5){ frame(); _acc -= STEP; n++; }
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---- konami → god mode ---- */
+  var seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],pos=0;
+  document.addEventListener('keydown',function(e){ var k=e.key.length===1?e.key.toLowerCase():e.key; if(k===seq[pos]){ pos++; if(pos===seq.length){ pos=0; document.body.classList.toggle('god'); toast('GOD MODE',document.body.classList.contains('god')?'CRT activé. Respect, vrai gamer.':'CRT désactivé.','👾'); } } else { pos=(k===seq[0])?1:0; } });
+})();
+</script>
+
+<!-- ===== CLASSEMENT LIVE — Beer Pong League (Tournify / Firestore) ===== -->
+<script>
+(function () {
+  // --- Réglages ---
+  const LIVE_LINK   = "nancy1";          // slug Tournify (tournifyapp.com/live/<slug>)
+  const TOP_N       = 6;                 // taille du classement général
+  const CACHE_URL   = "./classement.json"; // si le CRON tourne, on lit ce cache en priorité
+  const REFRESH_MS  = 60000;             // rafraîchissement
+  const WIN_PTS_FALLBACK = 2;
+
+  // --- Firestore public (utilisé seulement si pas de cache) ---
+  const PROJECT = "tournamentsoftware-a1b3d";
+  const KEY = "AIzaSyDpqIP2yOZBWjAcknp1szptkyh0fk6zGQI";
+  const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+  const root = document.getElementById("pix-classement");
+  if (!root) return;
+
+  const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function dv(v){
+    if (v==null) return null;
+    const t = Object.keys(v)[0];
+    switch(t){
+      case "nullValue": return null;
+      case "integerValue": return parseInt(v[t],10);
+      case "doubleValue": return Number(v[t]);
+      case "booleanValue": return v[t];
+      case "stringValue": case "timestampValue": return v[t];
+      case "arrayValue": return (v[t].values||[]).map(dv);
+      case "mapValue": return decodeFields(v[t].fields||{});
+      default: return v[t];
+    }
+  }
+  function decodeFields(f){ const o={}; for(const k in f) o[k]=dv(f[k]); return o; }
+  async function getJSON(u){ const r=await fetch(u); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }
+
+  async function readCollection(path, sub){
+    let docs=[], token="";
+    do{
+      const u=`${BASE}/${path}/${sub}?key=${KEY}&pageSize=300`+(token?`&pageToken=${token}`:"");
+      const j=await getJSON(u);
+      (j.documents||[]).forEach(d=>{ const o=decodeFields(d.fields||{}); o._id=d.name.split("/").pop(); docs.push(o); });
+      token=j.nextPageToken||"";
+    } while(token);
+    return docs;
+  }
+  async function findTournament(slug){
+    const body={structuredQuery:{from:[{collectionId:"tournaments"}],
+      where:{fieldFilter:{field:{fieldPath:"liveLink"},op:"EQUAL",value:{stringValue:slug.toLowerCase()}}},limit:1}};
+    const r=await fetch(`${BASE}:runQuery?key=${KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json(); const hit=(j||[]).find(x=>x.document);
+    if(!hit) throw new Error("introuvable");
+    return {id:hit.document.name.split("/").pop(), data:decodeFields(hit.document.fields||{})};
+  }
+  function computePoule(pteams, matches, winPts){
+    const W=winPts||WIN_PTS_FALLBACK, D=1, L=0, row={};
+    pteams.forEach(t=>{ row[t.numInPoule0]={name:t.name,logo:t.logo||null,P:0,W:0,N:0,L:0,GF:0,GA:0,PTS:0}; });
+    matches.forEach(m=>{
+      if(m.score1==null||m.score2==null) return;
+      const a=row[m.team1], b=row[m.team2]; if(!a||!b) return;
+      const s1=+m.score1, s2=+m.score2;
+      a.P++;b.P++;a.GF+=s1;a.GA+=s2;b.GF+=s2;b.GA+=s1;
+      if(s1>s2){a.W++;b.L++;a.PTS+=W;b.PTS+=L;}
+      else if(s1<s2){b.W++;a.L++;b.PTS+=W;a.PTS+=L;}
+      else{a.N++;b.N++;a.PTS+=D;b.PTS+=D;}
+    });
+    return Object.values(row).sort((x,y)=>y.PTS-x.PTS||(y.GF-y.GA)-(x.GF-x.GA)||y.GF-x.GF||x.name.localeCompare(y.name));
+  }
+
+  // Récupère un modèle normalisé {tournament, overall, divisions}
+  async function loadData(){
+    // 1) cache CRON si dispo
+    try{
+      const c=await fetch(CACHE_URL+"?t="+Date.now());
+      if(c.ok){ const d=await c.json(); if(d&&d.divisions) return d; }
+    }catch(e){/* pas de cache → live */}
+    // 2) live Firestore
+    const t=await findTournament(LIVE_LINK);
+    const path=`tournaments/${t.id}`;
+    const [teams,matches,divisions]=await Promise.all([
+      readCollection(path,"teams"), readCollection(path,"matches"), readCollection(path,"divisions")
+    ]);
+    const winPts=Number(t.data.pointsWin)||WIN_PTS_FALLBACK;
+    const outDivs=[], all=[];
+    divisions.forEach(div=>{
+      const dteams=teams.filter(tm=>String(tm.division)===String(div.id));
+      const poules={}; dteams.forEach(tm=>{ (poules[tm.poule0]=poules[tm.poule0]||[]).push(tm); });
+      const ids=Object.keys(poules), outP=[];
+      ids.forEach((pid,idx)=>{
+        const name=ids.length>1?`Poule ${String.fromCharCode(65+idx)}`:div.name;
+        const rows=computePoule(poules[pid], matches.filter(m=>m.poule===pid), winPts);
+        rows.forEach(r=>{ all.push(Object.assign({poule:name, PPG:r.P?+(r.PTS/r.P).toFixed(2):0}, r)); });
+        outP.push({name, rows});
+      });
+      outDivs.push({name:div.name, poules:outP});
+    });
+    all.sort((a,b)=>b.PTS-a.PTS||(b.GF-b.GA)-(a.GF-a.GA)||b.GF-a.GF||a.name.localeCompare(b.name));
+    return {tournament:t.data.name, overall:all, divisions:outDivs};
+  }
+
+  function genTable(rows){
+    let h=`<table class="cl-gen"><thead><tr><th class="cl-rank">#</th><th class="cl-team">Équipe</th><th>Poule</th><th>J</th><th>+/−</th><th>Pts</th><th>Pts/J</th></tr></thead><tbody>`;
+    rows.forEach((r,i)=>{
+      const gd=r.GF-r.GA, gdS=(gd>0?"+":"")+gd;
+      const ppg=(r.PPG!=null)?r.PPG:(r.P?(r.PTS/r.P).toFixed(2):"0");
+      const logo=r.logo?`<img class="cl-logo" src="${r.logo}" alt="">`:"";
+      h+=`<tr><td class="cl-rank">${i+1}</td><td class="cl-team">${logo}${esc(r.name)}</td><td class="cl-poule">${esc(r.poule||"")}</td><td>${r.P}</td><td>${gdS}</td><td class="cl-pts">${r.PTS}</td><td>${ppg}</td></tr>`;
+    });
+    return h+`</tbody></table>`;
+  }
+  function pouleTable(rows){
+    let h=`<table><thead><tr><th class="cl-rank">#</th><th class="cl-team">Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>+/−</th><th>Pts</th></tr></thead><tbody>`;
+    rows.forEach((r,i)=>{
+      const gd=r.GF-r.GA, gdS=(gd>0?"+":"")+gd;
+      const logo=r.logo?`<img class="cl-logo" src="${r.logo}" alt="">`:"";
+      h+=`<tr><td class="cl-rank">${i+1}</td><td class="cl-team">${logo}${esc(r.name)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.N}</td><td>${r.L}</td><td>${gdS}</td><td class="cl-pts">${r.PTS}</td></tr>`;
+    });
+    return h+`</tbody></table>`;
+  }
+
+  function podium(rows){
+    const medals=["🥇","🥈","🥉"];
+    let h=`<div class="cl-podium">`;
+    rows.slice(0,3).forEach((r,i)=>{
+      h+=`<div class="cl-pod p${i+1}"><div class="medal">${medals[i]}</div><div class="rk">#${i+1}</div><div class="nm">${esc(r.name)}</div><div class="pl">${esc(r.poule||"")}</div><div class="pt">${r.PTS} PTS</div></div>`;
+    });
+    return h+`</div>`;
+  }
+
+  async function render(){
+    try{
+      const data=await loadData();
+      // Pas de données exploitables → on GARDE le classement figé déjà affiché.
+      if(!data.overall || !data.overall.length) return;
+      let html="";
+      const n=data.topN||TOP_N;
+      html+=podium(data.overall);
+      html+=`<div class="cl-sub gold">★ Top ${n} général</div>`+genTable(data.overall.slice(0,n));
+      html+=`<div class="cl-note">Les poules ne jouent pas toutes le même nombre de matchs · « Pts/J » = points par match.</div>`;
+      html+=`<div class="cl-sub">Détail par poule</div><div class="cl-poules">`;
+      data.divisions.forEach(div=>div.poules.forEach(p=>{
+        html+=`<div><div class="cl-sub" style="margin:.8rem 0 .4rem">${esc(div.poules.length>1?p.name:div.name)}</div>${pouleTable(p.rows)}</div>`;
+      }));
+      html+=`</div>`;
+      root.innerHTML=html;
+    }catch(e){
+      // Hors-ligne / données injoignables → on NE touche PAS au classement figé (toujours visible).
+      console.warn("Classement live indisponible, affichage figé conservé.", e);
+    }
+  }
+  render();
+  if(REFRESH_MS>0) setInterval(render, REFRESH_MS);
+})();
+</script>
+<script>
+/* Carte type jeu : tap pour afficher la photo sur mobile (le survol gère le desktop) */
+function bindMenuSlots(){
+  var slots=[].slice.call(document.querySelectorAll('.mslot'));
+  slots.forEach(function(s){
+    if(s._bound) return; s._bound=true;
+    s.addEventListener('click',function(){
+      var was=s.classList.contains('open');
+      document.querySelectorAll('.mslot.open').forEach(function(x){ x.classList.remove('open'); });
+      if(!was) s.classList.add('open');
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.mslot')) document.querySelectorAll('.mslot.open').forEach(function(x){ x.classList.remove('open'); });
+});
+bindMenuSlots();
+</script>
+<script>
+/* Hydratation du site depuis content.json (repli : contenu intégré si le fichier manque) */
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  /* N'autorise que http(s):// et mailto: — neutralise javascript:, data:, etc. */
+  function safeUrl(u){ u=String(u==null?'':u).trim(); return /^(https?:\/\/|mailto:)/i.test(u)?u:''; }
+  var DAYNUM={LUN:1,MAR:2,MER:3,JEU:4,VEN:5,SAM:6,DIM:0};
+
+  function hydrateWeek(week){
+    var box=document.getElementById('questList'); if(!box||!week||!week.length) return;
+    box.innerHTML=week.map(function(d){
+      return '<div class="quest'+(d.off?' off':'')+' reveal in" data-day="'+(d.num!=null?d.num:(DAYNUM[d.d]||0))+'">'
+        +'<span class="day">'+esc(d.d)+'</span>'
+        +'<div class="what"><b>'+esc(d.title)+'</b><span>'+esc(d.desc||'')+'</span></div>'
+        +'<span class="xp">'+esc(d.xp||'')+'</span></div>';
+    }).join('');
+  }
+  function hydrateCarte(carte){
+    var box=document.getElementById('menuArcade'); if(!box||!carte||!carte.length) return;
+    var colors=['var(--cyan)','var(--gold)','var(--magenta)','var(--green)'];
+    var cols=carte.map(function(cat,ci){
+      var c=colors[ci%colors.length];
+      var slots=(cat.items||[]).map(function(it){
+        var tok=it.tok||'🪙';
+        var img=it.img?'<img loading="lazy" alt="'+esc(it.n)+'" src="'+esc(it.img)+'" onerror="this.remove()">':'';
+        return '<button class="mslot" style="--c:'+c+'" data-tok="'+tok+'">'
+          +'<span class="tok">'+tok+'</span>'
+          +'<span class="mname">'+esc(it.n)+'</span>'
+          +'<span class="mprice">'+esc(it.p)+'</span>'
+          +'<span class="mpop"><span class="mpop-img">'+img+'<span class="ph">'+tok+'</span></span>'
+          +'<span class="mpop-cap"><b>'+esc(it.n)+'</b><span class="pp">'+esc(it.p)+'</span></span></span></button>';
+      }).join('');
+      return '<div class="mcol'+(ci>0?' food':'')+' reveal in"><h3>'+esc(cat.cat)+'</h3>'+slots+'</div>';
+    }).join('');
+    var power='<div class="power-card reveal in"><div class="pc-big">⚡ Happy Hour<br>17h30 → 20h30</div><p>Tous les jours d\'ouverture. Lance ta soirée au meilleur prix.</p></div>';
+    box.innerHTML=cols+power;
+    if(window.bindMenuSlots) window.bindMenuSlots();
+  }
+  function hydrateGallery(g){
+    var box=document.getElementById('galGrid'); if(!box||!g||!g.length) return;
+    box.innerHTML=g.map(function(p,i){
+      var img='<img src="'+esc(p.img)+'" alt="'+esc(p.cap||'')+'" loading="lazy">';
+      return i===0?'<a class="tall reveal in" href="#galerie">'+img+'</a>':'<div class="reveal in">'+img+'</div>';
+    }).join('');
+  }
+  function hydrateHours(hours){
+    var box=document.getElementById('hoursTable'); if(!box||!hours||!hours.length) return;
+    var DN={'Lundi':1,'Mardi':2,'Mercredi':3,'Jeudi':4,'Vendredi':5,'Samedi':6,'Dimanche':0};
+    box.innerHTML=hours.map(function(h){
+      return '<tr data-day="'+(DN[h[0]]!=null?DN[h[0]]:'')+'"><td>'+esc(h[0])+'</td><td>'+esc(h[1])+'</td></tr>';
+    }).join('');
+  }
+  function hydrateContact(c){
+    if(!c) return;
+    if(c.phone){ var ph=document.getElementById('cPhone'); if(ph){ ph.textContent=c.phone; ph.href='tel:'+c.phone.replace(/[^0-9+]/g,''); } }
+    if(c.address){ var ad=document.getElementById('cAddr'); if(ad) ad.textContent=c.address; }
+    if(c.instagram){ var ig=document.getElementById('cInsta'); var iu=safeUrl(c.instagram); if(ig&&iu) ig.href=iu; }
+    if(c.facebook){ var fb=document.getElementById('cFb'); var fu=safeUrl(c.facebook); if(fb&&fu) fb.href=fu; }
+  }
+  function hydrateAgenda(events){
+    var sec=document.getElementById('agenda'), box=document.getElementById('agendaList'); if(!sec||!box) return;
+    var today=new Date().toISOString().slice(0,10);
+    var up=(events||[]).filter(function(e){ return e.visible && e.date && e.date>=today; })
+      .sort(function(a,b){ return (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')); });
+    if(!up.length){ sec.style.display='none'; return; }
+    var MOIS=['JANV','FÉVR','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'];
+    box.innerHTML=up.map(function(e){
+      var dt=new Date(e.date+'T00:00'); var day=isNaN(dt)?'':dt.getDate(); var mon=isNaN(dt)?'':MOIS[dt.getMonth()];
+      var thumb=e.img?'<img class="ev-thumb" src="'+esc(e.img)+'" alt="" loading="lazy">':'';
+      var tu=safeUrl(e.ticket); var cta=tu?'<a class="btn btn-gold ev-cta" href="'+esc(tu)+'" target="_blank" rel="noopener">Réserver →</a>':'';
+      return '<div class="ev-card reveal in"><div class="ev-date"><span class="d">'+day+'</span><span class="m">'+mon+'</span></div>'
+        +'<div class="ev-main"><b>'+esc(e.title)+'</b><span>'+(e.time?esc(e.time):'')+(e.desc?' · '+esc(e.desc):'')+'</span></div>'
+        +thumb+cta+'</div>';
+    }).join('');
+    sec.style.display='';
+  }
+
+  fetch('content.json?_='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(C){
+      try{hydrateWeek(C.week);}catch(e){}
+      try{hydrateCarte(C.carte);}catch(e){}
+      try{hydrateGallery(C.gallery);}catch(e){}
+      try{hydrateHours(C.hours);}catch(e){}
+      try{hydrateContact(C.contact);}catch(e){}
+      try{hydrateAgenda(C.events);}catch(e){}
+    })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

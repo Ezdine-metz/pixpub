@@ -1,0 +1,52 @@
+{
+  "events": [
+    {"id": 1, "title": "Tournoi Beer Pong — étape Grand Est", "date": "2026-06-20", "time": "21:00", "desc": "Étape de la Beer Pong League. Duos, inscriptions sur Billetweb.", "ticket": "https://www.billetweb.fr/beerpong-league-nancy1", "img": null, "visible": true},
+    {"id": 2, "title": "Soirée Karaoké déjantée", "date": "2026-06-19", "time": "21:00", "desc": "Micro ouvert, écran géant. Pour ceux qui chantent faux mais avec le cœur.", "ticket": "", "img": null, "visible": true}
+  ],
+  "week": [
+    {"d": "LUN", "num": 1, "title": "Session chill", "desc": "Arcade, consoles et jeux de plateau en libre accès — jusqu'à 00h30", "xp": "+50 XP", "off": false},
+    {"d": "MAR", "num": 2, "title": "Tournoi Poker gratuit · 19h", "desc": "Format Deepstack — ouvert à tous", "xp": "+150 XP", "off": false},
+    {"d": "MER", "num": 3, "title": "Tournoi Poker gratuit · 19h", "desc": "Le rendez-vous du milieu de semaine", "xp": "+150 XP", "off": false},
+    {"d": "JEU", "num": 4, "title": "Tournoi Poker gratuit · 19h", "desc": "Dernière chance de la semaine pour scorer", "xp": "+150 XP", "off": false},
+    {"d": "VEN", "num": 5, "title": "Karaoké déjanté", "desc": "Pour ceux qui chantent faux, mais avec le cœur", "xp": "+200 XP", "off": false},
+    {"d": "SAM", "num": 6, "title": "Tournoi Beer Pong", "desc": "6 € par joueur · 80 € de conso à gagner", "xp": "+300 XP", "off": false},
+    {"d": "DIM", "num": 0, "title": "Respawn", "desc": "Fermé — on recharge les barils", "xp": "REPOS", "off": true}
+  ],
+  "carte": [
+    {"cat": "🍺 Potions", "items": [
+      {"n": "Pinte pression", "p": "5 €", "tok": "🍺", "img": "https://loremflickr.com/320/220/beer,pint?lock=11"},
+      {"n": "Cocktail maison", "p": "8 €", "tok": "🍹", "img": "https://loremflickr.com/320/220/cocktail?lock=12"},
+      {"n": "Craft beer", "p": "7 €", "tok": "🍺", "img": "https://loremflickr.com/320/220/craftbeer?lock=13"},
+      {"n": "Shooter", "p": "4 €", "tok": "🥃", "img": "https://loremflickr.com/320/220/shot,drink?lock=14"}
+    ]},
+    {"cat": "🍕 Ravitaillement", "items": [
+      {"n": "Pizza PIX", "p": "11 €", "tok": "🍕", "img": "https://loremflickr.com/320/220/pizza?lock=21"},
+      {"n": "Poke bowl", "p": "12 €", "tok": "🥗", "img": "https://loremflickr.com/320/220/pokebowl?lock=22"},
+      {"n": "Planche apéro", "p": "14 €", "tok": "🧀", "img": "https://loremflickr.com/320/220/charcuterie,board?lock=23"},
+      {"n": "Nachos", "p": "8 €", "tok": "🌮", "img": "https://loremflickr.com/320/220/nachos?lock=24"}
+    ]}
+  ],
+  "gallery": [
+    {"cap": "Salle principale", "img": "https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522342.jpg"},
+    {"cap": "Le bar de nuit", "img": "https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522344.jpg"},
+    {"cap": "Coin gaming", "img": "https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522343.jpg"},
+    {"cap": "Cocktails", "img": "https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522347.jpg"},
+    {"cap": "Pizza maison", "img": "https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522346.jpg"},
+    {"cap": "Fléchettes", "img": "https://privateaser-media.s3.eu-west-1.amazonaws.com/etab_photos/58307/1500x750/522348.jpg"}
+  ],
+  "hours": [
+    ["Lundi", "17h30 – 00h30"],
+    ["Mardi", "17h30 – 02h00"],
+    ["Mercredi", "17h30 – 02h00"],
+    ["Jeudi", "17h30 – 02h00"],
+    ["Vendredi", "17h30 – 02h00"],
+    ["Samedi", "17h30 – 02h00"],
+    ["Dimanche", "Fermé"]
+  ],
+  "contact": {
+    "address": "2 rue du Cardinal Tisserant, 54000 Nancy",
+    "phone": "09 77 73 79 05",
+    "instagram": "https://www.instagram.com/pixpubnancy/",
+    "facebook": "https://www.facebook.com/p/PIX-Pub-61569531249857/"
+  }
+}
