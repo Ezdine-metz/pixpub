@@ -1,0 +1,45 @@
+{
+  "tournoi_id": 1,
+  "nom_tournoi": "Beer Pong Cup #4",
+  "etat": "poules",
+  "phase_label": "Phase de poules",
+  "dotation": "100€ + 1 mois de bières offertes",
+  "equipes_restantes": 16,
+  "matchs_en_cours": [
+    {
+      "id": 12,
+      "table_num": 1,
+      "phase_label": "Poule A",
+      "equipe_a": "Les Tireurs Fous",
+      "equipe_b": "Pong Masters",
+      "score_a": 6,
+      "score_b": 4
+    }
+  ],
+  "file_attente": [
+    { "id": 13, "phase_label": "Poule A", "equipe_a": "Beer Brothers", "equipe_b": "Cup Killers" },
+    { "id": 14, "phase_label": "Poule B", "equipe_a": "Red Solo", "equipe_b": "Les Aigles" },
+    { "id": 15, "phase_label": "Poule B", "equipe_a": "Splash Team", "equipe_b": "Dunkers" }
+  ],
+  "classement_poules": [
+    {
+      "poule": "Poule A",
+      "equipes": [
+        { "rang": 1, "nom_equipe": "Les Tireurs Fous", "victoires": 2, "defaites": 0, "points": 6, "gobelets_pour": 18, "gobelets_contre": 9, "diff": 9, "ex_aequo": false },
+        { "rang": 2, "nom_equipe": "Pong Masters",     "victoires": 1, "defaites": 1, "points": 3, "gobelets_pour": 14, "gobelets_contre": 13, "diff": 1, "ex_aequo": false },
+        { "rang": 3, "nom_equipe": "Beer Brothers",    "victoires": 1, "defaites": 1, "points": 3, "gobelets_pour": 12, "gobelets_contre": 14, "diff": -2, "ex_aequo": false },
+        { "rang": 4, "nom_equipe": "Cup Killers",      "victoires": 0, "defaites": 2, "points": 0, "gobelets_pour": 8,  "gobelets_contre": 16, "diff": -8, "ex_aequo": false }
+      ]
+    },
+    {
+      "poule": "Poule B",
+      "equipes": [
+        { "rang": 1, "nom_equipe": "Red Solo",   "victoires": 2, "defaites": 0, "points": 6, "gobelets_pour": 20, "gobelets_contre": 7, "diff": 13, "ex_aequo": false },
+        { "rang": 2, "nom_equipe": "Splash Team", "victoires": 1, "defaites": 1, "points": 3, "gobelets_pour": 15, "gobelets_contre": 12, "diff": 3, "ex_aequo": false },
+        { "rang": 3, "nom_equipe": "Les Aigles",  "victoires": 1, "defaites": 1, "points": 3, "gobelets_pour": 11, "gobelets_contre": 13, "diff": -2, "ex_aequo": false },
+        { "rang": 4, "nom_equipe": "Dunkers",     "victoires": 0, "defaites": 2, "points": 0, "gobelets_pour": 6,  "gobelets_contre": 20, "diff": -14, "ex_aequo": false }
+      ]
+    }
+  ],
+  "bracket": []
+}

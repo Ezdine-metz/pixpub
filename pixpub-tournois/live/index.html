@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIX Pub — Live</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+  /* ----- Écran TV : gros, contrasté, lisible à 5 m ----- */
+  html, body { height: 100%; overflow: hidden; }
+  body { background: radial-gradient(900px 500px at 12% -5%, rgba(192,76,255,.10), transparent 60%),
+                     radial-gradient(900px 500px at 92% 105%, rgba(39,230,255,.10), transparent 60%),
+                     var(--night); }
+  #app { height: 100vh; display: flex; flex-direction: column; padding: clamp(1rem, 2vw, 2.2rem); gap: clamp(.8rem,1.5vw,1.6rem); }
+
+  header.live-head { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+  .live-head .nomtour { font-family: var(--px); font-size: clamp(.6rem,1.4vw,1rem); color: var(--muted); }
+  .live-head .phase { font-family: var(--px); font-size: clamp(1.4rem,4.2vw,3.4rem);
+        background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--red));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 18px rgba(192,76,255,.4)); line-height: 1; }
+  .live-head .right { margin-left: auto; display: flex; align-items: center; gap: 1.6rem; }
+  .stat-big { text-align: center; }
+  .stat-big b { display: block; font-family: var(--px); font-size: clamp(1.2rem,3vw,2.4rem); color: var(--gold); }
+  .stat-big span { font-size: clamp(.6rem,1.1vw,.85rem); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+  .dotation { font-size: clamp(.9rem,1.6vw,1.3rem); color: var(--cream); }
+  .dotation b { color: var(--gold); }
+
+  main { flex: 1; display: grid; grid-template-columns: 2fr 1fr; gap: clamp(.8rem,1.5vw,1.6rem); min-height: 0; }
+  main.solo { grid-template-columns: 1fr; }
+  .col { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 1rem; }
+
+  /* Matchs en cours / file */
+  .now h3, .poules-zone h3, .bracket-zone h3, .queue h3 {
+        font-family: var(--px); font-size: clamp(.6rem,1.1vw,.85rem); color: var(--cyan);
+        letter-spacing: .12em; margin-bottom: .6rem; text-transform: uppercase; }
+  .match-now { background: linear-gradient(110deg, #2a0a12, #14141C 70%); border: 1px solid var(--line);
+        border-radius: var(--radius-lg); padding: clamp(1rem,2vw,1.6rem); margin-bottom: 1rem; }
+  .match-now .lbl { font-family: var(--px); font-size: .55rem; color: var(--red); letter-spacing: .1em; margin-bottom: .8rem; }
+  .match-now .row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+  .match-now .team { font-size: clamp(1.1rem,2.2vw,1.9rem); font-weight: 700; }
+  .match-now .team.b { text-align: right; }
+  .match-now .sc { font-family: var(--px); font-size: clamp(1.8rem,4.6vw,3.6rem); color: var(--gold);
+        text-shadow: 0 0 22px rgba(255,201,60,.45); white-space: nowrap; }
+  .match-now .sc small { color: var(--muted); margin: 0 .3rem; }
+
+  .queue ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .queue li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: .7rem .9rem; display: flex; justify-content: space-between; gap: .6rem; font-size: clamp(.85rem,1.3vw,1.05rem); }
+  .queue li .lbl { color: var(--muted); font-size: .8rem; }
+
+  /* Poules */
+  .poules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; overflow: auto; }
+  .poule-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem 1.1rem; }
+  .poule-card h4 { font-family: var(--px); font-size: .7rem; color: var(--magenta); margin-bottom: .7rem; }
+  table.classement { width: 100%; border-collapse: collapse; font-size: clamp(.85rem,1.2vw,1.05rem); }
+  table.classement th { text-align: left; color: var(--muted); font-size: .7rem; text-transform: uppercase;
+        letter-spacing: .08em; padding-bottom: .4rem; font-weight: 500; }
+  table.classement td { padding: .35rem 0; border-top: 1px solid var(--line); }
+  table.classement td.r { color: var(--gold); font-family: var(--px); font-size: .7rem; width: 1.6rem; }
+  table.classement td.num { text-align: center; color: var(--muted); width: 2.2rem; }
+  table.classement tr.qualif td { color: var(--cream); }
+  table.classement tr.qualif td.eq { font-weight: 700; }
+  table.classement tr.qualif td.r { color: var(--green); }
+  .exaequo { color: var(--red); font-size: .6rem; margin-left: .3rem; }
+
+  /* Bracket */
+  .bracket-zone { overflow: auto; }
+  .bracket-rounds { display: flex; gap: clamp(1rem,2vw,2.4rem); align-items: stretch; min-height: 100%; }
+  .bracket-col { display: flex; flex-direction: column; justify-content: space-around; gap: .8rem; min-width: 200px; }
+  .bracket-col .rlabel { font-family: var(--px); font-size: .6rem; color: var(--cyan); text-align: center; margin-bottom: .4rem; }
+  .bmatch { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .bmatch.done { border-color: var(--green); }
+  .bmatch .bteam { display: flex; justify-content: space-between; gap: .6rem; padding: .55rem .8rem; font-size: clamp(.85rem,1.2vw,1.05rem); }
+  .bmatch .bteam + .bteam { border-top: 1px solid var(--line); }
+  .bmatch .bteam.win { color: var(--gold); font-weight: 700; }
+  .bmatch .bteam .s { font-family: var(--px); font-size: .7rem; }
+  .bmatch .bteam .tbd { color: var(--muted); font-style: italic; }
+
+  .empty { color: var(--muted); text-align: center; padding: 2rem; font-size: 1.1rem; }
+  .offline { position: fixed; top: 1rem; right: 1rem; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="live-head">
+    <div>
+      <div class="nomtour" id="nomtour">—</div>
+      <div class="phase" id="phase">Connexion…</div>
+    </div>
+    <div class="right">
+      <div class="dotation" id="dotation"></div>
+      <div class="stat-big"><b id="restantes">—</b><span>équipes</span></div>
+      <span class="live-dot" id="dot" title="temps réel"></span>
+    </div>
+  </header>
+  <main id="main">
+    <div class="col" id="colMain"></div>
+    <div class="col" id="colSide"></div>
+  </main>
+</div>
+
+<script src="../assets/api.js"></script>
+<script>
+/* --- Identifiant du tournoi : ?id=N  ou  /live/N (via .htaccess) --- */
+function tournoiId() {
+  const q = new URLSearchParams(location.search).get('id');
+  if (q) return parseInt(q, 10);
+  const m = location.pathname.match(/(\d+)\/?$/);
+  return m ? parseInt(m[1], 10) : 1;
+}
+const TID = tournoiId();
+const POLL_MS = 4000;
+
+/* --- Diff-render : ne remplace une section que si ses données changent --- */
+const sigs = {};
+function render(id, sig, htmlFn) {
+  if (sigs[id] === sig) return;          // inchangé => pas de re-render (pas de flash)
+  sigs[id] = sig;
+  document.getElementById(id).innerHTML = htmlFn();
+}
+
+function matchNowHtml(m) {
+  return `<div class="match-now">
+    <div class="lbl">${esc(m.phase_label)} — en cours</div>
+    <div class="row">
+      <div class="team a">${esc(m.equipe_a)}</div>
+      <div class="sc">${m.score_a ?? 0}<small>–</small>${m.score_b ?? 0}</div>
+      <div class="team b">${esc(m.equipe_b)}</div>
+    </div></div>`;
+}
+function queueHtml(list) {
+  if (!list.length) return '';
+  return `<div class="queue"><h3>À suivre</h3><ul>` +
+    list.map(m => `<li><span>${esc(m.equipe_a)} <span class="lbl">vs</span> ${esc(m.equipe_b)}</span>
+      <span class="lbl">${esc(m.phase_label)}</span></li>`).join('') + `</ul></div>`;
+}
+function pouleCardHtml(p, nbQualif) {
+  const rows = p.equipes.map((e, i) => {
+    const qualif = e.rang <= nbQualif;
+    return `<tr class="${qualif ? 'qualif' : ''}">
+      <td class="r">${e.rang}</td>
+      <td class="eq">${esc(e.nom_equipe)}${e.ex_aequo ? '<span class="exaequo">ex æquo</span>' : ''}</td>
+      <td class="num">${e.victoires}</td>
+      <td class="num">${e.defaites}</td>
+      <td class="num">${e.points}</td>
+      <td class="num">${e.diff > 0 ? '+' : ''}${e.diff}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="poule-card"><h4>${esc(p.poule)}</h4>
+    <table class="classement"><thead><tr>
+      <th></th><th>Équipe</th><th>V</th><th>D</th><th>Pts</th><th>Diff</th>
+    </tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function bracketHtml(rounds) {
+  return `<div class="bracket-rounds">` + rounds.map(r => {
+    const cols = r.matchs.map(m => {
+      const aw = m.vainqueur_id && m.equipe_a && m.score_a > m.score_b;
+      const bw = m.vainqueur_id && m.equipe_b && m.score_b > m.score_a;
+      const t = (name, sc, win) => `<div class="bteam ${win ? 'win' : ''}">
+        <span class="${name ? '' : 'tbd'}">${name ? esc(name) : 'À déterminer'}</span>
+        <span class="s">${sc ?? ''}</span></div>`;
+      return `<div class="bmatch ${m.statut === 'termine' ? 'done' : ''}">
+        ${t(m.equipe_a, m.score_a, aw)}${t(m.equipe_b, m.score_b, bw)}</div>`;
+    }).join('');
+    return `<div class="bracket-col"><div class="rlabel">${esc(r.round_label)}</div>${cols}</div>`;
+  }).join('') + `</div>`;
+}
+
+let failCount = 0;
+async function tick() {
+  try {
+    const d = await apiGet(`/live/${TID}`);
+    failCount = 0;
+    document.getElementById('dot').classList.remove('off');
+
+    render('nomtour', d.nom_tournoi, () => esc(d.nom_tournoi));
+    render('phase', d.phase_label, () => esc(d.phase_label));
+    render('restantes', String(d.equipes_restantes), () => d.equipes_restantes);
+    render('dotation', d.dotation || '', () => d.dotation ? `🏆 <b>${esc(d.dotation)}</b>` : '');
+
+    const main = document.getElementById('main');
+    const isBracket = d.etat === 'bracket' || d.etat === 'termine';
+
+    // Colonne principale
+    if (isBracket && d.bracket.length) {
+      main.classList.remove('solo');
+      render('colMain', 'br' + JSON.stringify(d.bracket),
+        () => `<div class="col bracket-zone"><h3>Tableau final</h3>${bracketHtml(d.bracket)}</div>`);
+    } else if (d.classement_poules.length) {
+      main.classList.remove('solo');
+      // nb qualifiés : on surligne les 2 premiers par défaut (info portée par le détail si besoin)
+      const sig = 'po' + JSON.stringify(d.classement_poules);
+      render('colMain', sig, () => `<div class="poules-zone"><h3>Classement des poules</h3>
+        <div class="poules-grid">${d.classement_poules.map(p => pouleCardHtml(p, 2)).join('')}</div></div>`);
+    } else {
+      main.classList.add('solo');
+      render('colMain', 'wait' + d.etat,
+        () => `<div class="empty">En attente du début du tournoi…</div>`);
+    }
+
+    // Colonne latérale : match en cours + file
+    const side = (d.matchs_en_cours || []).map(matchNowHtml).join('')
+               + queueHtml(d.file_attente || []);
+    render('colSide', 'side' + JSON.stringify([d.matchs_en_cours, d.file_attente]),
+      () => side || '<div class="empty">—</div>');
+    document.getElementById('colSide').style.display = main.classList.contains('solo') ? 'none' : '';
+
+  } catch (e) {
+    failCount++;
+    if (failCount >= 2) document.getElementById('dot').classList.add('off');
+    if (e.status === 404) {
+      document.getElementById('phase').textContent = 'Tournoi introuvable';
+    }
+  }
+}
+tick();
+setInterval(tick, POLL_MS);
+</script>
+</body>
+</html>

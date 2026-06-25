@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIX Pub — Inscription Tournoi Beer Pong</title>
+<meta name="description" content="Inscris ton duo aux tournois de beer pong du PIX Pub à Nancy.">
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+  .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.2rem 5rem; }
+  header.top { text-align: center; padding: 2.5rem 0 1.5rem; }
+  header.top .eyebrow { justify-content: center; display: flex; margin-bottom: 1rem; }
+  header.top h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+  header.top h1 em { font-style: normal; color: var(--red); }
+  header.top p { color: var(--muted); margin-top: .8rem; }
+
+  h2.sec { font-family: var(--px); font-size: .8rem; color: var(--cyan); letter-spacing: .1em;
+           margin: 2.5rem 0 1.2rem; text-transform: uppercase; }
+
+  .tournois { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+  .tcard { display: flex; flex-direction: column; gap: .7rem; }
+  .tcard .nom { font-size: 1.35rem; font-weight: 700; }
+  .tcard .meta { color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+  .tcard .dot { color: var(--gold); }
+  .tcard .jauge-wrap { margin-top: .3rem; }
+  .tcard .jauge-lbl { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: .35rem; }
+  .tcard .actions { margin-top: auto; padding-top: .6rem; }
+  .closed { color: var(--red); font-weight: 700; font-size: .9rem; }
+
+  form.insc { margin-top: 1.4rem; display: grid; gap: 1.1rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  .check { display: flex; align-items: flex-start; gap: .6rem; }
+  .check input { width: auto; margin-top: .25rem; }
+  .check label { margin: 0; color: var(--cream); }
+  .hp { position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .muted-note { color: var(--muted); font-size: .85rem; }
+  .form-msg { padding: .9rem 1.1rem; border-radius: var(--radius); display: none; }
+  .form-msg.ok { display: block; background: rgba(123,224,123,.12); border: 1px solid var(--green); color: var(--green); }
+  .form-msg.err { display: block; background: rgba(255,46,77,.1); border: 1px solid var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">PIX Pub · Nancy</div>
+    <h1>Tournois <em>Beer Pong</em></h1>
+    <p>Inscris ton duo. Pas de compte, ça prend 30 secondes 🍻</p>
+  </header>
+
+  <h2 class="sec">Tournois à venir</h2>
+  <div class="tournois" id="tournois"><p class="muted-note">Chargement…</p></div>
+
+  <h2 class="sec">S'inscrire</h2>
+  <div class="panel">
+    <div class="form-msg" id="msg"></div>
+    <form class="insc" id="form" autocomplete="off">
+      <div>
+        <label for="tournoi_id">Tournoi</label>
+        <select id="tournoi_id" name="tournoi_id" required></select>
+      </div>
+      <div>
+        <label for="nom_equipe">Nom d'équipe</label>
+        <input id="nom_equipe" name="nom_equipe" maxlength="120" required placeholder="Les Tireurs Fous">
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="joueur1_nom">Joueur 1</label>
+          <input id="joueur1_nom" name="joueur1_nom" maxlength="120" required placeholder="Prénom Nom">
+        </div>
+        <div>
+          <label for="joueur2_nom">Joueur 2</label>
+          <input id="joueur2_nom" name="joueur2_nom" maxlength="120" placeholder="Prénom Nom">
+        </div>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="cherche_binome" name="cherche_binome">
+        <label for="cherche_binome">Je cherche un binôme (le staff t'appariera)</label>
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="contact_type">Type de contact</label>
+          <select id="contact_type" name="contact_type">
+            <option value="email">Email</option>
+            <option value="tel">Téléphone</option>
+          </select>
+        </div>
+        <div>
+          <label for="contact_value">Email / Téléphone</label>
+          <input id="contact_value" name="contact_value" required placeholder="toi@email.fr">
+        </div>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="consentement_rgpd" name="consentement_rgpd" required>
+        <label for="consentement_rgpd">J'accepte que mes données soient utilisées pour gérer mon
+          inscription. Elles seront supprimées après le tournoi. (obligatoire)</label>
+      </div>
+
+      <!-- Honeypot anti-spam : invisible, ne pas remplir -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Ne pas remplir</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn btn-red" id="submit">Valider mon inscription</button>
+      <p class="muted-note">Ton inscription sera validée par le staff avant le tournoi.</p>
+    </form>
+  </div>
+
+  <p class="muted-note" style="margin-top:2rem;text-align:center">
+    PIX Pub — Bar gaming, poker &amp; beer pong à Nancy ·
+    <a href="#" style="color:var(--cyan)">Mentions légales &amp; RGPD</a>
+  </p>
+</div>
+
+<script src="../assets/api.js"></script>
+<script>
+const FORM_LOADED_AT = Date.now();   // pour le délai mini anti-bot (côté serveur)
+
+function jaugeHtml(t) {
+  const total = t.max_equipes || 1;
+  const pris = total - t.places_restantes;
+  const pct = Math.min(100, Math.round(pris / total * 100));
+  const full = t.places_restantes <= 0;
+  return `<div class="jauge-wrap">
+    <div class="jauge-lbl"><span>${pris}/${total} équipes</span>
+      <span>${full ? 'COMPLET' : t.places_restantes + ' places'}</span></div>
+    <div class="gauge ${full ? 'full' : ''}"><i style="width:${pct}%"></i></div></div>`;
+}
+
+function fmtDate(d) {
+  try { return new Date(d + 'T00:00:00').toLocaleDateString('fr-FR',
+    { weekday:'long', day:'numeric', month:'long' }); } catch(_) { return d; }
+}
+
+async function chargerTournois() {
+  const cont = document.getElementById('tournois');
+  const sel = document.getElementById('tournoi_id');
+  try {
+    const list = await apiGet('/tournois');
+    if (!list.length) { cont.innerHTML = '<p class="muted-note">Aucun tournoi prévu pour le moment.</p>'; return; }
+    cont.innerHTML = list.map(t => `
+      <div class="panel tcard">
+        <div class="nom">${esc(t.nom)}</div>
+        <div class="meta">
+          <span>📅 ${fmtDate(t.date_event)}${t.heure ? ' · ' + t.heure.slice(0,5) : ''}</span>
+          ${t.prix_entree ? `<span>🎟️ ${t.prix_entree}€</span>` : ''}
+        </div>
+        ${t.dotation ? `<div class="dot">🏆 ${esc(t.dotation)}</div>` : ''}
+        ${jaugeHtml(t)}
+        <div class="actions">
+          ${t.inscriptions_ouvertes
+            ? `<button class="btn btn-cyan" data-id="${t.id}">S'inscrire</button>`
+            : `<span class="closed">Inscriptions fermées</span>`}
+        </div>
+      </div>`).join('');
+
+    // Sélecteur : uniquement les tournois ouverts
+    const ouverts = list.filter(t => t.inscriptions_ouvertes);
+    sel.innerHTML = ouverts.length
+      ? ouverts.map(t => `<option value="${t.id}">${esc(t.nom)}</option>`).join('')
+      : '<option value="">Aucun tournoi ouvert</option>';
+
+    cont.querySelectorAll('button[data-id]').forEach(b =>
+      b.addEventListener('click', () => {
+        sel.value = b.dataset.id;
+        document.getElementById('nom_equipe').focus();
+        document.querySelector('h2.sec + .panel, form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+  } catch (e) {
+    cont.innerHTML = `<p class="form-msg err">Impossible de charger les tournois.</p>`;
+  }
+}
+
+// Joueur 2 / cherche binôme s'excluent
+const chk = document.getElementById('cherche_binome');
+const j2 = document.getElementById('joueur2_nom');
+chk.addEventListener('change', () => { j2.disabled = chk.checked; if (chk.checked) j2.value = ''; });
+document.getElementById('contact_type').addEventListener('change', e => {
+  document.getElementById('contact_value').placeholder = e.target.value === 'tel' ? '06 12 34 56 78' : 'toi@email.fr';
+});
+
+document.getElementById('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('submit');
+  msg.className = 'form-msg';
+  const payload = {
+    tournoi_id: parseInt(document.getElementById('tournoi_id').value, 10),
+    nom_equipe: document.getElementById('nom_equipe').value.trim(),
+    joueur1_nom: document.getElementById('joueur1_nom').value.trim(),
+    joueur2_nom: j2.value.trim(),
+    cherche_binome: chk.checked,
+    contact_type: document.getElementById('contact_type').value,
+    contact_value: document.getElementById('contact_value').value.trim(),
+    consentement_rgpd: document.getElementById('consentement_rgpd').checked,
+    website: document.getElementById('website').value,   // honeypot
+    form_loaded_at: FORM_LOADED_AT,
+  };
+  if (!payload.tournoi_id) { msg.className = 'form-msg err'; msg.textContent = 'Choisis un tournoi.'; return; }
+
+  btn.disabled = true; btn.textContent = 'Envoi…';
+  try {
+    await apiPost('/inscription', payload);
+    msg.className = 'form-msg ok';
+    msg.textContent = '✅ Inscription envoyée ! Elle sera validée par le staff. Vérifie tes mails.';
+    ev.target.reset(); j2.disabled = false;
+    chargerTournois();   // rafraîchit les jauges
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (e) {
+    msg.className = 'form-msg err';
+    msg.textContent = '❌ ' + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Valider mon inscription';
+  }
+});
+
+chargerTournois();
+</script>
+</body>
+</html>

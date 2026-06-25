@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "nom": "Beer Pong Cup #4",
+  "date_event": "2026-07-12",
+  "heure": "20:00",
+  "max_equipes": 16,
+  "places_restantes": 3,
+  "date_limite_inscription": "2026-07-11 23:59:00",
+  "dotation": "100€ + 1 mois de bières offertes",
+  "prix_entree": 10.00,
+  "nb_qualifies_par_poule": 2,
+  "etat": "inscriptions_ouvertes",
+  "inscriptions_ouvertes": true
+}

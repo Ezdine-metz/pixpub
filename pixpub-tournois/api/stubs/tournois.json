@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nom": "Beer Pong Cup #4",
+    "date_event": "2026-07-12",
+    "heure": "20:00",
+    "max_equipes": 16,
+    "places_restantes": 3,
+    "date_limite_inscription": "2026-07-11 23:59:00",
+    "dotation": "100€ + 1 mois de bières offertes",
+    "prix_entree": 10.00,
+    "etat": "inscriptions_ouvertes"
+  },
+  {
+    "id": 2,
+    "nom": "Tournoi d'été",
+    "date_event": "2026-08-02",
+    "heure": "19:30",
+    "max_equipes": 24,
+    "places_restantes": 24,
+    "date_limite_inscription": "2026-08-01 23:59:00",
+    "dotation": "Bon d'achat 150€",
+    "prix_entree": 12.00,
+    "etat": "inscriptions_ouvertes"
+  }
+]
